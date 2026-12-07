@@ -11,12 +11,17 @@ The NX40 LGA interface exposes power, ground, USB, debug, GPIO, analog, NFC, and
 
 > **Design review required:** The SoC ball names were checked against the nRF52840 product specification. The mapping from those balls to NX40 LGA pads is KORLINX design data and requires sign-off against the released PCB netlist and continuity test.
 
-## LGA Pad Layout
+## Functional LGA Pad Layout
 
+The following image identifies signal locations for functional reference only. It is not a controlled PCB land-pattern drawing.
+
+<img src="/img/bluetooth/nx40/module-integration/NX40-LGA Pad Layout.png" alt="NX40 functional LGA signal layout; not a PCB land pattern" className="blog-first-image nx40-lga-pad-layout-image" />
+
+:::warning Use the released NX40 footprint
+Do not derive a PCB footprint, pad numbers, pin 1, or view direction from this illustration. Download the released KiCad library or footprint drawing from [NX40 Product Documents](/docs/Product_Documents/NX40-Product-Documents) and verify its revision before starting a host-PCB design.
+:::
 
 ### Power, USB, and Debug Signals
-
-<img src="/img/bluetooth/nx40/module-integration/NX40-LGA Pad Layout.png" alt="NX40 external LGA functional pad layout" className="blog-first-image nx40-lga-pad-layout-image" />
 
 <div className="spec-table-wrapper">
 
