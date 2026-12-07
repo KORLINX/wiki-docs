@@ -15,7 +15,7 @@ keywords: [NX40 Dev Kit, DEV-NX40, NX40 development board, BLE development kit, 
 
 The **KORLINX NX40 Dev Kit** is a compact development board designed for evaluating, prototyping, and developing applications with the **NX40 Series BLE module**. The NX40 Series is intended for Bluetooth Low Energy and 2.4 GHz embedded applications such as BLE sensors, beacons, wearable devices, smart home devices, industrial monitoring nodes, and short-range wireless control systems.
 
-The Dev Kit provides essential hardware for early development, including **USB Type-C**, **FTDI USB-to-UART**, **SWD debugging**, onboard **LSM6DS3TR-C 6-axis IMU**, **SHTC3 temperature/humidity sensor**, RGB LED, user/reset buttons, expansion headers, Li-Po connector, and battery charging support.
+The Dev Kit provides essential hardware for early development, including **native USB Type-C**, **SWD debugging**, onboard **LSM6DS3TR-C 6-axis IMU**, **SHTC3 temperature/humidity sensor**, RGB LED, user/reset buttons, expansion headers, Li-Po connector, and battery charging support.
 
 ## Hardware Overview
 
@@ -23,10 +23,24 @@ The NX40 Dev Kit includes USB connectivity, debugging access, user input, status
 
 | Block | Contents |
 | --- | --- |
-| USB & Debugging | USB Type-C, FTDI FT234XD, SWD header |
+| USB & Debugging | CN1 native USB Type-C, SWD header |
 | LED & Switch | RGB LED, charge/power LEDs, reset button, user button |
 | Sensors | LSM6DS3TR-C 6-axis IMU, SHTC3 temperature/humidity sensor |
 | Pins & Battery | J3 / J4 headers, Li-Po connector, BQ25100 charger IC |
+
+---
+
+## USB and Power
+
+On the released DEV-NX40 revision `261002`, **CN1** is the USB Type-C connector wired directly to the NX40/nRF52840 native USB D+ and D− signals. Use CN1 for Arduino and PlatformIO DFU uploads, UF2 mass-storage programming, and firmware-enabled USB CDC serial output.
+
+| USB mode | How it appears on the host |
+| --- | --- |
+| UF2 bootloader | Removable mass-storage drive used to copy a `.uf2` application image |
+| Arduino / PlatformIO bootloader | Bootloader serial port used by the USB DFU uploader |
+| Application USB CDC | Virtual serial port when the running firmware enables USB CDC |
+
+DEV-NX40 revision `261002` does **not** include an onboard FTDI USB-to-UART bridge. Firmware using a hardware UART requires an external USB-to-UART adapter connected to the appropriate UART pins and ground. CN1 can power the board from USB VBUS; use only the documented power arrangement when a Li-Po battery or external supply is also connected.
 
 ---
 
@@ -46,7 +60,6 @@ The NX40 Dev Kit includes USB connectivity, debugging access, user input, status
 | Module Size | 9.5 × 9.5 × 1.95 mm |
 | Module Pad Pitch | 0.65 mm |
 | Dev Kit USB Interface | USB Type-C |
-| USB-to-UART | FTDI FT234XD |
 | Debug Interface | SWD header |
 | On-board Sensors | LSM6DS3TR-C 6-axis IMU, SHTC3 temperature/humidity sensor |
 | Buttons | Reset button, user button |
@@ -70,7 +83,7 @@ The NX40 Dev Kit includes USB connectivity, debugging access, user input, status
 - **Bluetooth Low Energy Platform:** Designed for BLE sensors, beacons, wearable devices, smart home devices, industrial monitoring nodes, and short-range wireless control applications.
 - **NX40 Module Support:** Supports NX40 chip antenna and external antenna variants, with Flash and no-Flash model options depending on the selected module.
 - **On-board Sensor Support:** Includes an LSM6DS3TR-C 6-axis IMU and an SHTC3 temperature/humidity sensor for motion, orientation, and environmental sensing examples.
-- **Development-ready Hardware:** Provides USB Type-C, FTDI FT234XD USB-to-UART, SWD debugging, RGB LED, charge/power LEDs, reset button, user button, J3/J4 headers, Li-Po connector, and BQ25100 charger IC.
+- **Development-ready Hardware:** Provides native USB Type-C, SWD debugging, RGB LED, charge/power LEDs, reset button, user button, J3/J4 headers, Li-Po connector, and BQ25100 charger IC.
 - **Zephyr-based Development:** Compatible with the nRF Connect SDK and Zephyr RTOS development workflow.
 
 ---
