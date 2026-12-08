@@ -30,6 +30,30 @@ The NX40 Dev Kit includes USB connectivity, debugging access, user input, status
 
 ---
 
+## SWD Interface
+
+DEV-NX40 revision `261002` exposes the nRF52840 Serial Wire Debug interface through **J2**, a 1.27 mm 5-pin header. Connect an external SWD probe to this header for programming, debugging, or bootloader recovery.
+
+<img
+  src="/img/tutorials/nx-families/NX40_Jlink_DevKit.png"
+  alt="J-Link connection to the DEV-NX40 SWD header"
+  className="blog-first-image"
+/>
+
+| J2 pin | Signal | Purpose |
+| ---: | --- | --- |
+| 1 | 3.3V | Target-voltage reference for the debug probe |
+| 2 | SWDIO | Bidirectional SWD data |
+| 3 | GND | Common ground between the probe and DEV-NX40 |
+| 4 | SWDCLK | SWD clock |
+| 5 | P0.18 / RESET | Target reset signal |
+
+:::caution
+Confirm J2 pin 1 and connector orientation against the board silkscreen before attaching a probe. Treat pin 1 as a target-voltage reference, not as a general-purpose power output, and ensure the probe uses the same logic voltage as DEV-NX40.
+:::
+
+---
+
 ### Specification
 
 | Item | Specification |
