@@ -64,8 +64,8 @@ Record the operating system, SDK version, toolchain version, board-package revis
 | --- | --- |
 | Development board | DEV-NX40 with a matching Zephyr board definition |
 | Bootloader | KORLINX UF2 bootloader installed on the board |
-| USB cable | Data-capable cable connected to the board's native USB interface for UF2 upload |
-| Optional console connection | Board-supported UART bridge or firmware-enabled USB CDC connection |
+| USB cable | Data-capable cable connected to the board's [CN1 native USB interface](../Hardware#usb-and-power) for UF2 upload |
+| Optional console connection | Firmware-enabled USB CDC through CN1, or an external USB-to-UART adapter for a hardware UART |
 
 A bare NX40 module additionally needs a carrier with power, native USB access, the UF2 bootloader, and the required application circuitry. See [Dev Kit Hardware](../Hardware.mdx) and the [module pin map](../../NX40_Module/NX40-Module_Pin_Map.mdx).
 
@@ -130,12 +130,12 @@ Do not substitute `nrf52840dk/nrf52840` just to make compilation succeed. A buil
 
 ### Prepare the UF2 USB connection
 
-1. Connect DEV-NX40 to the computer through its native USB interface using a data-capable cable.
+1. Connect DEV-NX40 to the computer through its [CN1 native USB interface](../Hardware#usb-and-power) using a data-capable cable.
 2. Enter UF2 bootloader mode using the reset-button sequence documented for the installed KORLINX bootloader.
 3. Confirm that a removable USB drive appears in the host file manager.
 4. Keep the board connected while preparing the UF2 application image.
 
-Use the drive name reported by your board; it depends on the installed bootloader. The FTDI USB-to-UART bridge provides a serial console, while UF2 upload uses the native USB bootloader's mass-storage interface.
+Use the drive name reported by your board; it depends on the installed bootloader. UF2 upload uses the native USB bootloader's mass-storage interface. DEV-NX40 revision `261002` has no onboard USB-to-UART bridge; use firmware-enabled USB CDC or an external adapter for console access.
 
 :::caution[Bootloader-compatible firmware]
 Use the NX40 board package's application flash layout and UF2 settings. Generating a `.uf2` file alone does not make an arbitrary Zephyr image compatible with the installed bootloader. Preserve the bootloader and its reserved flash regions.
@@ -312,11 +312,11 @@ Copy `zephyr/samples/hello_world` into a separate application. Build and upload 
 
 | Console path | How to observe it |
 | --- | --- |
-| Hardware UART | Open the connected bridge's serial port at the configured baud rate |
+| Hardware UART | Connect an external USB-to-UART adapter and open its serial port at the configured baud rate |
 | RTT (optional debugging) | Requires a separate debug probe and firmware configured for RTT; UF2 upload itself does not provide RTT |
 | Native USB CDC | Default console of `nx40/nrf52840`; open the DEV-NX40 USB serial port |
 
-Reset the board after opening the viewer to capture startup output. Hello World should print a greeting identifying the configured board. Do not assume that an FTDI port receives native USB CDC output or that Arduino's serial settings carry over.
+Reset the board after opening the viewer to capture startup output. Hello World should print a greeting identifying the configured board. Native USB CDC and a hardware UART use different firmware backends; Arduino serial settings do not automatically carry over.
 
 ![UART RTT and USB CDC console paths](/img/bluetooth/nx40/assets/nx40-ncs-console.png)
 

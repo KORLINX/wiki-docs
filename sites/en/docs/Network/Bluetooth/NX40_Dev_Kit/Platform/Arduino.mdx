@@ -98,7 +98,7 @@ Skip SWD programming if the KORLINX NX40 bootloader is already installed and wor
 
 ### Check for an existing bootloader
 
-1. Connect the board's native USB interface with a data-capable cable.
+1. Connect the board's [CN1 native USB interface](../Hardware#usb-and-power) with a data-capable cable.
 2. Press **Reset twice within 500 ms**, or hold **SW2** while pressing Reset.
 3. Check for the **NX40BOOT** USB drive and the bootloader serial port.
 
@@ -185,13 +185,12 @@ After installation, restart Arduino IDE. If upload still reports that `adafruit-
 ## Step 4: Connect DEV-NX40
 
 1. Disconnect unneeded external circuits from the board.
-2. Connect the native nRF52840 USB interface to the computer with a data-capable USB cable. Confirm connector routing for your hardware revision.
+2. Connect the [CN1 native USB interface](../Hardware#usb-and-power) to the computer with a data-capable USB cable.
 3. Confirm that the onboard LED lights up **blue** when DEV-NX40 is connected by USB cable.
 4. Wait for the operating system to enumerate the USB device and serial port.
 
-:::note
-Native USB and FTDI UART are different interfaces
-The [Dev Kit hardware guide](../Hardware.mdx) also lists an FTDI USB-to-UART bridge. The BSP upload workflow uses native nRF52840 USB, not the FTDI port. If only FTDI appears, confirm the native USB routing and bootloader before proceeding.
+:::note Native USB modes
+DEV-NX40 revision `261002` has no onboard FTDI USB-to-UART bridge. CN1 can enumerate as a bootloader port or an application USB CDC port, depending on the active firmware mode.
 :::
 
 ![DEV-NX40 connected to a laptop using a USB data cable](/img/bluetooth/nx40/assets/dev-nx40-usb-connection.png)
@@ -202,7 +201,7 @@ The [Dev Kit hardware guide](../Hardware.mdx) also lists an FTDI USB-to-UART bri
 
 1. Open **Tools > Board**.
 2. Select **KXBoards nRF52 > NX40 nRF52840**.
-3. Open **Tools > Port** and select the native USB port for NX40, rather than an FTDI USB-to-UART port.
+3. Open **Tools > Port** and select the NX40 native USB port created through CN1.
 4. Keep the default board options for the first test:
    - **SoftDevice:** `S140 6.1.1`
    - **Debug Level:** `Level 0 (Release)`
@@ -302,7 +301,7 @@ Then:
 KORLINX NX40 Arduino is running
 ```
 
-`Serial` uses native USB CDC; `Serial1` uses the UART pins. The USB message will not appear on an FTDI UART port.
+`Serial` uses native USB CDC through CN1; `Serial1` uses the hardware UART pins and requires an external adapter for host serial access.
 
 The `Adafruit_TinyUSB.h` include is intentional. The KORLINX BSP README recommends it if a sketch that uses `Serial` otherwise fails with an undefined-reference error.
 
@@ -325,7 +324,7 @@ Use symbolic names in sketches wherever possible. They make code clearer and red
 | `Serial1` | Hardware UART | TX P0.20, RX P0.21 |
 | `Wire` | I2C | SDA P0.06, SCL P0.23 |
 | `SPI` | SPI | MISO P0.28, MOSI P0.29, SCK P0.30, SS P0.05 |
-| `A0` to `A6` | External analog aliases | P0.01, P0.03, P0.04, P0.05, P0.28, P0.29, P0.30 |
+| `A0` to `A6` | External analog aliases | P0.02, P0.03, P0.04, P0.05, P0.28, P0.29, P0.30 |
 | `A7` / `PIN_VBAT` | Battery-divider input | P0.31; not a general external analog input |
 
 :::caution

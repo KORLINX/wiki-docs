@@ -53,7 +53,7 @@ Watch the complete PlatformIO setup, build, and upload workflow before following
 | Item | Requirement |
 | --- | --- |
 | Development board | DEV-NX40 with the NX40-compatible bootloader required by the selected USB upload integration |
-| USB cable | Data-capable USB Type-C cable |
+| USB cable | Data-capable USB Type-C cable connected to the board's [CN1 native USB interface](../Hardware#usb-and-power) |
 | Host computer | Windows, macOS, or Linux computer supported by the selected PlatformIO tools |
 | Optional debug probe | Required for bootloader installation/recovery, or an explicitly configured SWD workflow |
 
@@ -220,14 +220,14 @@ Compilation confirms that the selected software configuration builds. LED behavi
 
 The NX40 board manifest selects `upload_protocol = nrfutil`, enables a 1200-bps touch, and waits for the bootloader port. The repository documents automatic reset and USB serial DFU upload with the KORLINX bootloader.
 
-1. Connect DEV-NX40's native nRF52840 USB interface with a data-capable cable.
+1. Connect DEV-NX40's [CN1 native USB interface](../Hardware#usb-and-power) with a data-capable cable.
 2. List available serial devices:
 
 ```bash
 pio device list
 ```
 
-3. Identify the NX40 native USB port. The FTDI bridge is a separate hardware UART interface.
+3. Identify the NX40 native USB bootloader port created through CN1.
 4. Close serial monitors that may hold the upload port open.
 5. In **Project Tasks > nx40 > General**, select **Upload**, or run:
 
@@ -308,13 +308,13 @@ Build and upload again. After USB re-enumeration, select the application port an
 pio device monitor --port YOUR_NX40_PORT --baud 115200 --dtr 1
 ```
 
-The DTR option supports the sketch's `Serial` connection check. For the IDE workflow, set `monitor_port` to the application port if automatic selection chooses the FTDI bridge; this can differ from `upload_port` after bootloader re-enumeration. Expected output is approximately one line per second:
+The DTR option supports the sketch's `Serial` connection check. For the IDE workflow, set `monitor_port` to the application USB CDC port if automatic selection does not follow the port after bootloader re-enumeration. Expected output is approximately one line per second:
 
 ```text
 KORLINX NX40 Arduino is running
 ```
 
-`Serial` uses native USB CDC in the documented NX40 Arduino workflow. `Serial1` uses the hardware UART. Select the native USB application port for this example; its output will not appear on the FTDI UART port.
+`Serial` uses native USB CDC through CN1 in the documented NX40 Arduino workflow. `Serial1` uses the hardware UART pins and requires an external USB-to-UART adapter for host serial access.
 
 ![NX40 Upload and Monitor showing Device programmed and repeated USB Serial messages](/img/bluetooth/nx40/platformio/PlatformIO-Upload-Monitor.png)
 
