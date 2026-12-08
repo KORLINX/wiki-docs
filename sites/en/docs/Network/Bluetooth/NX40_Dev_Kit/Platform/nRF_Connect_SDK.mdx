@@ -119,7 +119,7 @@ The NX40 board definition is provided as a Zephyr module by the [NX-Zephyr-Sampl
 | Board setting | NX40 board definition |
 | --- | --- |
 | Target | `nx40/nrf52840`, tested with nRF Connect SDK v3.3.1 |
-| LED | `led0` is the red user LED on P0.11, active low |
+| LED | `led0` selects the user LED documented in [LEDs and Buttons](../Hardware#leds-and-buttons) |
 | Clock sources | 32.768 kHz crystal for the low-frequency clock |
 | Console | Native USB CDC ACM, started by the board at boot |
 | Flash layout | Application at `0x26000` (792 KB), after the SoftDevice region used by the KORLINX UF2 bootloader |
@@ -227,7 +227,7 @@ The `qspi_flash` sample erases the entire external flash. Do not run it on a boa
 
 ## Onboard LED
 
-Zephyr's Blinky sample uses the `led0` alias to select a physical LED. Use the verified NX40 board definition to configure that alias.
+Zephyr's Blinky sample uses the `led0` alias to select a physical LED. Use the verified NX40 board definition to configure that alias, and refer to [LEDs and Buttons](../Hardware#leds-and-buttons) for its GPIO, PCB marking, and active state.
 
 ### Build and run Blinky
 
@@ -248,7 +248,7 @@ Trace `led0` to the board's LED node. Its `gpios` property supplies the controll
 
 ### Expected result
 
-The red user LED (`led0`, P0.11, active low) blinks at the configured interval. Power and charging indicators do not verify Blinky.
+The user LED assigned to `led0` blinks at the configured interval. Power and charging indicators do not verify Blinky; use the Hardware page to identify the expected LED.
 
 ![Expected on and off behavior of the LED mapped to led0](/img/bluetooth/nx40/assets/nx40-ncs-blinky-result.png)
 
@@ -267,7 +267,7 @@ Nordic's [GPIO Generic API lesson](https://academy.nordicsemi.com/courses/nrf-co
 3. Configure the pin with `gpio_pin_configure_dt()` and check its return value.
 4. Read or drive the pin using the GPIO API.
 
-Logical active/inactive operations honor the devicetree polarity. An active-low LED therefore needs the correct flag in its hardware definition. After Blinky, apply the same approach to the NX40 user button with its verified input and pull configuration.
+Logical active/inactive operations honor the devicetree polarity. An active-low LED therefore needs the correct flag in its hardware definition. After Blinky, apply the same approach to the NX40 user button using the input and active state documented in [LEDs and Buttons](../Hardware#leds-and-buttons).
 
 ![Resolve led0 through devicetree into a GPIO specification](/img/bluetooth/nx40/assets/nx40-ncs-devicetree.png)
 

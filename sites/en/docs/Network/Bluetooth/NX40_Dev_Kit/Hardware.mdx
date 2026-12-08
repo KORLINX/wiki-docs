@@ -68,6 +68,24 @@ Confirm J2 pin 1 and connector orientation against the board silkscreen before a
 
 ---
 
+## LEDs and Buttons
+
+DEV-NX40 revision `261002` uses the following onboard indicators and controls. The board markings are the reference designators printed on the PCB. The GPIO-controlled LEDs use active-low logic: drive the GPIO low to turn the LED on and high to turn it off.
+
+| Board marking | Function | Signal / GPIO | Active state | Notes |
+| --- | --- | --- | --- | --- |
+| LD1 | Red channel of the RGB user LED | LED_R / P0.11 | Low | One channel of the common-anode RGB LED |
+| LD1 | Green channel of the RGB user LED | LED_G / P0.19 | Low | One channel of the common-anode RGB LED |
+| LD1 | Blue channel of the RGB user LED | LED_B / P0.08 | Low | One channel of the common-anode RGB LED |
+| LD2 | Blue run/status LED | LED_ON / P0.14 | Low | GPIO-controlled status indicator |
+| LD3 | Blue charging-status LED | nCHG / P0.13 | Low | Driven by the battery charger's active-low `nCHG` signal; not a general-purpose user LED |
+| S1 | Reset button | P0.18 / RESET | Low | Pressing the button pulls the reset signal low |
+| S2 | User button | SW2 / P0.07 | Low | Pressing the button pulls the 10 kΩ pull-up signal low |
+
+Use the symbolic LED and button names supplied by the selected software platform instead of hard-coding GPIO numbers. The platform definition must preserve the active-low behavior shown above.
+
+---
+
 ### Specification
 
 | Item | Specification |

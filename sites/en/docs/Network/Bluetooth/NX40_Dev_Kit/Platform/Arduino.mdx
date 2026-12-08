@@ -239,7 +239,7 @@ void loop() {
 }
 ```
 
-The blue LED observed when connecting the cable indicates the initial connection state. After uploading this Blink sketch, `LED_BUILTIN` controls the red LED as mapped by the NX40 BSP. The onboard LEDs are active-low, so the sketch uses the BSP-defined `LED_STATE_ON` value instead of assuming that `HIGH` means on.
+The blue LED observed when connecting the cable indicates the initial connection state. After uploading this Blink sketch, `LED_BUILTIN` controls the user LED selected by the NX40 BSP. See [LEDs and Buttons](../Hardware#leds-and-buttons) for the physical LED identities, GPIOs, and active states. The sketch uses the BSP-defined `LED_STATE_ON` value instead of assuming an electrical level.
 
 Save the sketch as `nx40_blink`.
 
@@ -313,13 +313,10 @@ The `Adafruit_TinyUSB.h` include is intentional. The KORLINX BSP README recommen
 
 Use symbolic names in sketches wherever possible. They make code clearer and reduce dependence on raw GPIO numbers.
 
+The BSP provides `LED_BUILTIN` / `LED_RED`, `LED_BLUE`, `LED_GREEN`, `LED_RUN`, and `PIN_BUTTON1` for the onboard indicators and user button. Their physical GPIOs, PCB markings, and active states are documented in [LEDs and Buttons](../Hardware#leds-and-buttons).
+
 | Arduino symbol or object | BSP function | BSP mapping |
 | --- | --- | --- |
-| `LED_BUILTIN`, `LED_RED` | Red user LED | Arduino pin 11 / P0.11, active-low |
-| `LED_BLUE` | Blue user LED | Arduino pin 8 / P0.08, active-low |
-| `LED_GREEN` | Green user LED | Arduino pin 19 / P0.19, active-low |
-| `LED_RUN` | Run LED | Arduino pin 14 / P0.14, active-low |
-| `PIN_BUTTON1` | User button | Arduino pin 7 / P0.07, active-low |
 | `Serial` | Native USB CDC | USB virtual serial port |
 | `Serial1` | Hardware UART | TX P0.20, RX P0.21 |
 | `Wire` | I2C | SDA P0.06, SCL P0.23 |
@@ -329,7 +326,7 @@ Use symbolic names in sketches wherever possible. They make code clearer and red
 
 :::caution
 Check the hardware guide before wiring
-This table reports the BSP's software mapping. Use the released DEV-NX40 pinout and schematic to identify physical connector positions, supply rails, reserved signals, and safe electrical limits.
+This table reports the BSP's software mapping. Use the released DEV-NX40 [hardware guide](../Hardware), including its [LED and button mapping](../Hardware#leds-and-buttons), to identify physical GPIOs, connector positions, supply rails, reserved signals, and safe electrical limits.
 :::
 
 ## NX40 code examples
@@ -367,7 +364,7 @@ Open an example, save a copy, then confirm any external wiring against the NX40 
 | `fatal error: Adafruit_USBD_CDC.h: No such file or directory` | If installed from source, run `git submodule update --init --recursive`; the Board Manager package should already include required files |
 | `undefined reference to 'Serial'` | Add `#include <Adafruit_TinyUSB.h>` to the sketch |
 | Upload repeatedly fails on a blank or previously reprogrammed board | The UF2/DFU bootloader may be absent; recover it over SWD using the KORLINX bootloader procedure |
-| Upload succeeds but the LED does not blink | Use the sketch above, check the active-low logic, confirm the selected board, and verify the LED assignment for the hardware revision |
+| Upload succeeds but the LED does not blink | Use the sketch above, confirm the selected board, and check the expected LED and active state in [LEDs and Buttons](../Hardware#leds-and-buttons) |
 | Serial Monitor is blank | Reopen the port after upload, select 115200 baud, reset the board, and confirm the TinyUSB include is present |
 
 :::warning
