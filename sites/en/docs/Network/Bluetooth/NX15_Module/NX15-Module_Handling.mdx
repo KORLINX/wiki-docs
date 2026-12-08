@@ -20,8 +20,8 @@ This page summarizes important handling, packing, storage, and soldering notes f
 
 NX15 is an LGA surface-mount module and should be handled using proper ESD, moisture, and reflow process controls.
 
-:::caution
-This page is a Wiki summary for handling reference. For production assembly, always follow the official datasheet, approved manufacturing process, and EMS/SMT process requirements.
+:::caution Preliminary product data
+The values in this section are provided for engineering evaluation only and are not approved production limits. Before production, verify them against the released product datasheet and approved qualification and manufacturing records.
 :::
 
 ---
@@ -36,12 +36,12 @@ This page is a Wiki summary for handling reference. For production assembly, alw
 
 <div className="spec-table-wrapper">
 
-| Item | Specification |
-| --- | --- |
-| Packaging | Tape and reel, SMT feeder ready |
-| Moisture Barrier Bag | MSL Level 3 handling |
-| Label Information | Part number, quantity, lot code, MSL level, date code |
-| Order Contact | sales@samplepcb.co.kr |
+| Item | Preliminary value | Required confirmation |
+| --- | --- | --- |
+| Packaging | Tape and reel, SMT feeder ready | Approved packing drawing and packaging process |
+| Moisture Barrier Bag | MSL Level 3 handling | Product-specific MSL classification and moisture-control process |
+| Label Information | Part number, quantity, lot code, MSL level, date code | Approved production label specification |
+| Order Contact | sales@samplepcb.co.kr | Current commercial contact information |
 
 </div>
 
@@ -49,15 +49,15 @@ This page is a Wiki summary for handling reference. For production assembly, alw
 
 ## Storage Conditions
 
-| Condition | Specification |
-| --- | --- |
-| Storage Temperature | 5°C to 35°C, unopened |
-| Storage Humidity | 20% to 70% RH, unopened |
-| Shelf Life | 12 months from shipment date |
-| MSL Level | MSL 3 (IPC/JEDEC J-STD-020) |
-| Floor Life | ≤168 hours at &lt;30°C / &lt;60% RH |
-| Baking | 125°C +5/-0°C, 24 hours, one time max |
-| Corrosive Atmosphere | Avoid Cl₂, NH₃, SO₂, or NOx |
+| Condition | Preliminary value | Required confirmation |
+| --- | --- | --- |
+| Storage Temperature | 5°C to 35°C, unopened | Released storage and warranty specification |
+| Storage Humidity | 20% to 70% RH, unopened | Released storage and warranty specification |
+| Shelf Life | 12 months from shipment date | Approved packaging and shelf-life qualification |
+| MSL Level | MSL 3 | Product-specific IPC/JEDEC J-STD-020 classification report |
+| Floor Life | ≤168 hours at &lt;30°C / &lt;60% RH | Approved MSL classification and J-STD-033 procedure |
+| Baking | 125°C for 24 hours | Approved component, carrier, and J-STD-033 limits |
+| Corrosive Atmosphere | Avoid Cl₂, NH₃, SO₂, or NOx | Released storage and handling specification |
 
 ---
 
@@ -85,19 +85,17 @@ Follow these guidelines when handling NX15 modules:
 
 <div className="spec-table-wrapper">
 
-| Zone | Temperature | Duration |
+| Profile item | Preliminary value | Required confirmation |
 | --- | --- | --- |
-| Preheat | 25°C to 150°C | 60 to 120 s |
-| Soak | 150°C to 200°C | 60 to 120 s |
-| Reflow Peak | ≤260°C | Max 30 s above 250°C |
-| Cooling | 260°C to 25°C | &lt;6°C/s ramp-down |
-| Number of Reflows | - | Maximum 2 times |
+| Preheat | 25°C to 150°C for 60–120 seconds | Qualified assembly profile |
+| Soak | 150°C to 200°C for 60–120 seconds | Qualified assembly profile |
+| Peak package temperature | ≤260°C; maximum 30 seconds above 250°C | Module and assembly qualification |
+| Ramp-down rate | &lt;6°C/s | Qualified assembly profile |
+| Maximum reflow cycles | 2 | Module and assembly qualification |
 
 </div>
 
-:::caution
-Do not exceed the recommended reflow peak temperature or number of reflows. Excessive thermal stress may damage the module or degrade RF performance.
-:::
+Do not use the SoC package limit alone as the NX15 module reflow specification.
 
 
 ---

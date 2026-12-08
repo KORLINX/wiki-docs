@@ -9,21 +9,23 @@ keywords: [NX40 handling, NX40 soldering, NX40 reflow, NX40 MSL, LGA module, KOR
 
 NX40 is an LGA surface-mount module. Use ESD, moisture, placement, and thermal-process controls appropriate to the released production specification.
 
-> **Production status:** The supplied draft does not contain sufficient module qualification evidence to publish MSL, floor-life, baking, reflow, and tape-and-reel values as approved NX40 production limits.
+:::caution Preliminary product data
+The values in this section are provided for engineering evaluation only and are not approved production limits. Before production, verify them against the released product datasheet and approved qualification and manufacturing records.
+:::
 
 ## Receiving and Storage
 
-The photograph is reproduced from the complete review draft. It illustrates the packaging format; it does not approve the printed MSL information or packing limits.
+The photograph illustrates the packaging format; it does not approve the printed MSL information or packing limits.
 
-### Draft Source Values
+### Preliminary Values
 
-These values are retained from the original datasheet for review. Use the release requirement column to determine what must be confirmed before production.
+Use the required confirmation column to determine what must be verified before production.
 
 <img src="/img/bluetooth/nx40/handling/NX40-tape-reel-packaging.png" alt="NX40 modules in carrier tape and moisture-barrier reel packaging" className="blog-first-image nx40-handling-packaging-image" />
 
 <div className="spec-table-wrapper">
 
-| Item | Draft source value | Release requirement |
+| Item | Preliminary value | Required confirmation |
 | --- | --- | --- |
 | Module MSL | MSL 3 | Confirm with the NX40 module-level J-STD-020 classification report |
 | Floor life | ≤168 hours at &lt;30°C / &lt;60% RH | Publish only after MSL 3 approval |
@@ -55,15 +57,15 @@ Before production, obtain the approved values for:
 
 ## Reflow Soldering
 
-The diagram is reproduced from the complete review draft. Its `≤260°C` label remains a draft value until confirmed by NX40 module and assembly qualification.
+The diagram illustrates a preliminary reflow profile. Its `≤260°C` label is not a production limit until confirmed by NX40 module and assembly qualification.
 
 The production reflow profile must be based on the approved NX40 assembly qualification and the final PCB thermal mass, paste, stencil, component density, and oven.
 
-<img src="/img/bluetooth/nx40/handling/NX40-reflow-profile.png" alt="Draft NX40 reflow soldering profile diagram" className="blog-first-image nx40-reflow-profile-image" />
+<img src="/img/bluetooth/nx40/handling/NX40-reflow-profile.png" alt="Preliminary NX40 reflow soldering profile diagram" className="blog-first-image nx40-reflow-profile-image" />
 
 <div className="spec-table-wrapper">
 
-| Profile item | Draft source value | Required controlled value |
+| Profile item | Preliminary value | Required confirmation |
 | --- | --- | --- |
 | Ramp-up rate | Not specified | Pending process approval |
 | Preheat / soak | 150–200°C for 60–120 seconds | Pending qualified profile |
