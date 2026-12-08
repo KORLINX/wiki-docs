@@ -25,7 +25,7 @@ This page uses the identifiers published by the KORLINX BSP:
 - Board package: **KXBoards nRF52**
 - Board: **NX40 nRF52840**
 - FQBN: `korlinx:nrf52:nx40`
-- BSP release used as the documentation baseline: `1.0.1`
+- BSP release used as the documentation baseline: [`1.0.2`](../NX40_Dev_Kit_Overview#tested-arduino-bsp-version)
 :::
 
 <img
@@ -160,10 +160,10 @@ https://raw.githubusercontent.com/KORLINX/KORLINX-nRF52-Arduino/refs/heads/maste
 1. Open **Tools > Board > Boards Manager**.
 2. Search for `KXBoards nRF52` or `KORLINX`.
 3. Select **KXBoards nRF52**.
-4. Install the latest version published by KORLINX.
+4. Select and install version **1.0.2**.
 5. Wait until Arduino IDE reports that installation is complete.
 
-At the time this page was prepared, the package index published BSP version `1.0.1`.
+This is the [tested BSP version for the NX40 guides](../NX40_Dev_Kit_Overview#tested-arduino-bsp-version).
 
 ![Arduino Boards Manager showing KXBoards nRF52 installed](/img/bluetooth/nx40/assets/arduino-kxboards-install.png)
 
@@ -387,7 +387,7 @@ After installing [Arduino CLI](https://arduino.github.io/arduino-cli/latest/inst
 arduino-cli core update-index \
   --additional-urls https://raw.githubusercontent.com/KORLINX/KORLINX-nRF52-Arduino/refs/heads/master/package_korlinx_index.json
 
-arduino-cli core install korlinx:nrf52 \
+arduino-cli core install korlinx:nrf52@1.0.2 \
   --additional-urls https://raw.githubusercontent.com/KORLINX/KORLINX-nRF52-Arduino/refs/heads/master/package_korlinx_index.json
 ```
 
@@ -438,7 +438,7 @@ git submodule update --init --recursive
 
 ## References
 
-- [NX40 variant pin definitions](https://github.com/KORLINX/KORLINX-nRF52-Arduino/blob/332cb16f62648e2bf33174fa62929df27959e319/variants/nx40_nrf52840/variant.h).
+- [NX40 variant pin definitions for BSP 1.0.2](https://github.com/KORLINX/KORLINX-nRF52-Arduino/blob/v1.0.2/variants/nx40_nrf52840/variant.h).
 - [KORLINX nRF52 Arduino BSP](https://github.com/KORLINX/KORLINX-nRF52-Arduino)
 - [Arduino IDE downloads](https://www.arduino.cc/en/software)
 - [Arduino CLI documentation](https://arduino.github.io/arduino-cli/latest/)
