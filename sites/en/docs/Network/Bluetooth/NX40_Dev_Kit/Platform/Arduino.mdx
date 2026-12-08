@@ -108,7 +108,7 @@ These entry methods are documented in the [KORLINX bootloader README](https://gi
 
 1. Prepare an nRF52840-compatible SWD debug probe supported by **nRF Util**, and install [Nordic nRF Util](https://www.nordicsemi.com/Products/Development-tools/nrf-util) with its device programming support.
 2. Obtain the NX40 bootloader HEX image from `bootloader/nx40_nrf52840/` in the [KORLINX Arduino core](https://github.com/KORLINX/KORLINX-nRF52-Arduino/tree/master/bootloader/nx40_nrf52840). Use the image for target `nx40_nrf52840`, not another nRF52840 board.
-3. With power disconnected, connect the probe to the board's SWD interface according to the probe instructions and the released DEV-NX40 schematic. Match SWDIO, SWCLK, GND, and the target voltage reference. Confirm the power arrangement before powering the board; this guide does not assign unverified connector pin numbers.
+3. With power disconnected, connect the probe to the board's **J2** header using the [DEV-NX40 SWD pinout](../Hardware#swd-interface). Match SWDIO, SWDCLK, GND, RESET, and the 3.3 V target-voltage reference, and confirm the connector orientation and power arrangement before powering the board.
 4. Connect the probe to the host and power the target using the approved arrangement. Connect only the intended programming target for the command below.
 
 :::warning
