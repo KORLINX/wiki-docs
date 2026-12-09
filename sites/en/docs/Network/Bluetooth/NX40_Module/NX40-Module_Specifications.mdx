@@ -18,7 +18,7 @@ This page separates **nRF52840 SoC specifications** from NX40 module design data
 | Main SoC | Nordic Semiconductor nRF52840-CKAA | Component identification |
 | CPU | 64 MHz Arm Cortex-M4 with FPU | SoC capability |
 | SoC memory | 1 MB Flash, 256 kB RAM | SoC capability |
-| Additional Flash | 32 Mbit on `32` models; none on `00` models | Exact device/BOM pending approval |
+| 32 Mbit external Flash | Included on `32` models; not included on `00` models | QSPI-capable; exact device/BOM pending approval |
 | Radio | Bluetooth Low Energy PHYs and IEEE 802.15.4 at 250 kbps | Availability depends on software and qualification |
 | TX setting | −20 to +8 dBm | nRF52840 reference range |
 | USB | USB 2.0 full-speed device | Host implementation requires review |
@@ -50,7 +50,7 @@ These nRF52840 limits are stress limits and do not describe normal operation. Mo
 
 ## Nordic SoC RF and Current Specifications
 
-These values describe the nRF52840 SoC under Nordic's stated conditions. They do not include NX40 module losses, additional Flash current, antenna performance, or customer-board effects. Current values below are typical SoC values at 3 V and 25°C; the radio rows identify the DC/DC conditions used.
+These values describe the nRF52840 SoC under Nordic's stated conditions. They do not include NX40 module losses, 32 Mbit external Flash current, antenna performance, or customer-board effects. Current values below are typical SoC values at 3 V and 25°C; the radio rows identify the DC/DC conditions used.
 
 | Item | Typical / range | Nordic condition |
 | --- | --- | --- |
@@ -76,7 +76,7 @@ KORLINX has not completed detailed NX40 module-level RF, voltage, or current mea
 | Thread / Zigbee | IEEE 802.15.4 radio capability | Qualified stack version and interoperability evidence |
 | Matter over Thread | Software dependent | Matter SDK version, certification scope, and validated application |
 | USB | Full-speed device hardware | Validated host design and firmware example |
-| Additional Flash | `32` variants only | Confirmed JEDEC ID, driver, modes, frequency, and power management |
+| 32 Mbit external Flash | `32` variants only | Confirmed JEDEC ID, driver, modes, frequency, and power management |
 
 ## Regulatory and Environmental Status
 
