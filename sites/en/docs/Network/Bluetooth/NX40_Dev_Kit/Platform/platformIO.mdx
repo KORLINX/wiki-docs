@@ -20,7 +20,7 @@ This guide uses [KORLINX-PlatformIO release 1.0.0](https://github.com/KORLINX/KO
 
 The Arduino core matches the [tested BSP version for the NX40 guides](../NX40_Dev_Kit_Overview#tested-arduino-bsp-version).
 
-The repository reports tested USB upload. The supplied NX40-Bringup screenshots also show a successful USB Serial build, programming, and output. They do not show a physical Blink LED test; the documentation checks here do not constitute a separate hardware test.
+The repository reports tested USB upload. The screenshots in this guide show the documented `nx40_blink` project workflow; they do not constitute a separate physical hardware test.
 :::
 
 <img
@@ -148,8 +148,6 @@ Open `KORLINX-PlatformIO/examples/arduino-blink` in VS Code. Its `platform = kor
 
 ![NX40 Arduino project settings in the PlatformIO wizard](/img/bluetooth/nx40/platformio/PIO-create-project-2.png)
 
-*Select KORLINX NX40 nRF52840 and Arduino. The screenshot uses the project name NX40; nx40_blink is the name used in this guide.*
-
 ## Step 4: Configure platformio.ini
 
 Use this configuration for the NX40 Arduino project:
@@ -174,9 +172,7 @@ The `monitor_dtr = 1` setting asserts DTR when opening the project serial monito
 
 Save the file and allow PlatformIO to resolve its dependencies. Confirm that the build configuration uses board `nx40` before uploading.
 
-![PlatformIO configuration using platform korlinx and board nx40](/img/bluetooth/nx40/platformio/platformio-ini.png)
-
-*The screenshot uses the globally installed korlinx platform. The configuration above pins release 1.0.0 and adds explicit monitor settings.*
+![PlatformIO configuration using platform release 1.0.0 and board nx40](/img/bluetooth/nx40/platformio/platformio-ini.png)
 
 ## Step 5: Create the Blink application
 
@@ -214,9 +210,7 @@ pio run -e nx40
 
 Compilation confirms that the selected software configuration builds. LED behavior, USB enumeration, and bootloader compatibility require a hardware test.
 
-![Successful PlatformIO build of the NX40 USB Serial application](/img/bluetooth/nx40/platformio/PlatformIO-Build.png)
-
-*The supplied NX40-Bringup screenshot shows a successful USB Serial example build. Use the same Build task for the Blink application.*
+![Successful PlatformIO build of the NX40 application](/img/bluetooth/nx40/platformio/PlatformIO-Build.png)
 
 ## Step 7: Connect and upload
 
@@ -319,10 +313,6 @@ KORLINX NX40 Arduino is running
 `Serial` uses native USB CDC through CN1 in the documented NX40 Arduino workflow. `Serial1` uses the hardware UART pins and requires an external USB-to-UART adapter for host serial access.
 
 ![NX40 Upload and Monitor showing Device programmed and repeated USB Serial messages](/img/bluetooth/nx40/platformio/PlatformIO-Upload-Monitor.png)
-
-*The supplied capture shows successful programming and repeated USB Serial output using Upload and Monitor.*
-
-The capture shows the monitor at `9600` while the sketch requests `115200`. This example uses native USB CDC rather than a physical UART; keep the explicit `115200` monitor setting in this guide. For hardware UART, the terminal baud rate must match the firmware. The port `/dev/ttyACM0` shown is specific to that test computer.
 
 ## NX40 code examples
 
