@@ -37,7 +37,7 @@ The repository reports tested USB upload. The supplied NX40-Bringup screenshots 
 
 Prepare a PlatformIO project containing an Arduino application that blinks the NX40 red user LED every 500 ms. An optional second application checks native USB Serial output.
 
-{/* IMAGE NOTE [NX40-PIO-01]: Create a flat workflow illustration: VS Code + PlatformIO installation → NX40 package/configuration → main.cpp → build/upload → red LED verification. Use the accurate NX40 Dev Kit artwork. */}
+![NX40 PlatformIO workflow from installation through red LED verification](/img/bluetooth/nx40/platformio/nx40-platformio-workflow.png)
 
 ## Video Guide
 
@@ -113,7 +113,9 @@ The repository's examples use `platform = korlinx` after this global installatio
 
 These settings come from the release's [platform manifest](https://github.com/KORLINX/KORLINX-PlatformIO/blob/1.0.0/platform.json) and [NX40 board manifest](https://github.com/KORLINX/KORLINX-PlatformIO/blob/1.0.0/boards/nx40.json). The Arduino FQBN `korlinx:nrf52:nx40` is not the PlatformIO board ID.
 
-{/* IMAGE NOTE [NX40-PIO-09]: Capture successful installation of KORLINX-PlatformIO 1.0.0 in the PlatformIO terminal. Show the package command and result; redact personal paths. Caption: "Install the KORLINX platform package before creating the NX40 project." */}
+![KORLINX PlatformIO package installation result in the VS Code terminal](/img/bluetooth/nx40/platformio/install-korlinx-platformio-package.png)
+
+*Install the KORLINX platform package before creating the NX40 project.*
 
 ## Step 3: Prepare an NX40 project
 
@@ -272,7 +274,7 @@ After successful upload and reset, the expected application behavior is:
 
 Check the user LED controlled by the application. Power or charging indicators alone do not verify Blink. If upload succeeds but the LED does not blink, review the NX40 variant, polarity, application flash layout, and board revision.
 
-{/* IMAGE NOTE [NX40-PIO-07]: Use an accurate NX40 Dev Kit image showing the red user LED in its confirmed physical location. */}
+![NX40 Dev Kit red user LED location and blink interval](/img/bluetooth/nx40/platformio/nx40-platformio-red-user-led.png)
 
 ## Optional: Verify USB Serial
 
