@@ -22,7 +22,9 @@ This guide walks through a simple **MQTT publish** workflow:
 The KSE-91A is an external LTE-M / NB-IoT modem controlled by **AT commands** through the available host interface, depending on the product model and selected interface configuration. Supported host interfaces include **USB-C**, **UART**, **RS232**, and **RS485**.
 
 :::note
+
 This page is a practical send-data workflow. It is not a full AT command reference. Exact command support may vary depending on the Serial Modem firmware version used by your KSE-91A.
+
 :::
 
 ---
@@ -44,7 +46,9 @@ Before sending MQTT data, complete [KSE-91A Network Attach](./KSE-91A_Network_At
 | Broker information | MQTT broker settings | Hostname, port, username/password if required |
 
 :::tip
+
 If the modem does not have an IP address yet, finish [KSE-91A Network Attach](./KSE-91A_Network_Attach) first.
+
 :::
 
 ---
@@ -62,7 +66,9 @@ Use the following flow to publish one test message to an MQTT broker.
 | 5 | Disconnect | `AT#XMQTTCON=0` | `OK`, then `#XMQTTEVT: 1,0` |
 
 :::caution
+
 Do not treat `OK` from `AT#XMQTTPUB` as final proof that the application received the data. `OK` confirms that the command was accepted by the AT interface. Always verify delivery through the broker, subscriber, cloud dashboard, or related MQTT event.
+
 :::
 
 ---
@@ -86,7 +92,9 @@ The parameters are:
 | Clean session | `1` | `1` = clean session, `0` = persistent session. |
 
 :::note
+
 Use a unique MQTT client ID for every device. If two devices connect to the same broker with the same client ID, the broker may disconnect one of them.
+
 :::
 
 ---
@@ -121,7 +129,9 @@ The `AT#XMQTTCON=1,...` command returns `OK` first. The actual connection result
 | `#XMQTTEVT: 9,0` | Broker ping response after keep-alive, when reported |
 
 :::note
+
 For TLS, use the TLS MQTT port, commonly `8883`, and provide the security tag configured for the broker certificate if your firmware and broker setup require it.
+
 :::
 
 ---
@@ -145,8 +155,10 @@ The parameters are:
 | QoS | `0` | MQTT QoS value |
 | Retain | `0` | `0` = do not retain, `1` = broker retains the message |
 
-:::note Payload size
+:::note[Payload size]
+
 The maximum payload size depends on the Serial Modem firmware version. In Nordic nRF Connect SDK 3.x documentation, the non-empty `AT#XMQTTPUB` payload size is up to **1024 bytes**. Check the command reference for the exact firmware version used by your KSE-91A.
+
 :::
 
 ### QoS and Publish Acknowledgement
@@ -160,7 +172,9 @@ The QoS parameter uses MQTT QoS values `0`, `1`, or `2`.
 | `2` | QoS 2 publish flow | `#XMQTTEVT: 4,0`, then `#XMQTTEVT: 6,0` |
 
 :::caution
+
 The Serial Modem MQTT client uses MQTT QoS values, but it does not keep internal publish/subscribe state for retransmission or guaranteed packet delivery according to MQTT v3.1.1 QoS classes. For reliable application behavior, verify delivery at the broker or application layer.
+
 :::
 
 ---
@@ -182,7 +196,9 @@ online
 ```
 
 :::tip
+
 Use an external subscriber during first testing. This confirms that the message reached the broker, not only that the AT command returned `OK`.
+
 :::
 
 ---
@@ -217,7 +233,9 @@ The notification contains:
 | Payload | Received message content |
 
 :::note
+
 The sample topic `korlinx/kse-91a/cmd` has 19 characters, and the sample payload `reboot` has 6 characters.
+
 :::
 
 ---
@@ -277,7 +295,9 @@ The KSE-91A has a built-in display. Use the LCD and Diagnostics pages together w
 | Diagnostics → Device | IMEI, ICCID, host UART, firmware version | Device / support information |
 
 :::tip
+
 Open Diagnostics with a long press from the Home / Connected or Location screen. Diagnostics is read-only and does not change modem settings.
+
 :::
 
 ---
@@ -380,7 +400,9 @@ Your <b>KSE-91A</b> is now sending data over the cellular network. You can conti
 | Incoming message is not received | Not subscribed, wrong topic, or broker permission issue | Check `AT#XMQTTSUB`, topic name, and broker ACL |
 
 :::note
+
 Keep this page focused on MQTT send-data checks. Use [KSE-91A Network Attach](./KSE-91A_Network_Attach) for registration, signal, APN, and IP-related issues.
+
 :::
 
 ---
@@ -447,7 +469,9 @@ The product platform supports more than MQTT, depending on the firmware build an
 | GNSS | Position acquisition | GNSS guide |
 
 :::note
+
 This page intentionally focuses on MQTT send-data because it is a common telemetry workflow for cellular IoT. Add separate task pages for HTTP, sockets, CoAP, LwM2M, and GNSS when those workflows are ready.
+
 :::
 
 ---

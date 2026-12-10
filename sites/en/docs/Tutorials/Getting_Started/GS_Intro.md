@@ -25,7 +25,9 @@ New to KORLINX products? These guides walk you through everything from unboxing 
 5. **Test** connectivity with `AT+PING`
 
 :::note
+
 Network attach steps vary by product. Refer to your product's Network Attach document for the basic connectivity guide.
+
 :::
 
 ---
@@ -33,6 +35,8 @@ Network attach steps vary by product. Refer to your product's Network Attach doc
 ## Guides
 
 :::info
+
 Coming Soon
 Step-by-step getting started guides for each product are in development. See individual product Quick Start pages for now.
+
 :::

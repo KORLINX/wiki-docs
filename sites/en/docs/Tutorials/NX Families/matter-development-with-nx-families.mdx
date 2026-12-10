@@ -20,8 +20,10 @@ This tutorial builds the complete Matter over Thread workflow from source.
 You will select a Matter sample, build it for an approved NX board target, flash the result, commission the device over Bluetooth Low Energy, and send a Matter command over Thread.
 
 :::caution
+
 Required validation
 The commands use placeholders for KORLINX-specific targets and paths. Replace them only with values validated on the corresponding NX hardware revision and SDK release.
+
 :::
 
 ## What you will do
@@ -98,8 +100,10 @@ west list
 Confirm that the Matter source required by the approved release is available.
 
 :::note
+
 Matter source location
 Matter support is integrated in nRF Connect SDK v3.4.0 and earlier. Nordic provides Matter samples through the Matter Add-on for later releases. This tutorial must use one validated approach and must not mix commands or sample paths from different releases.
+
 :::
 
 **Developer reference keywords:** `west manifest`, `sdk-nrf`, `ncs-matter add-on`, `connectedhomeip`, `Matter release compatibility`
@@ -329,8 +333,10 @@ chip-tool pairing ble-thread [NODE_ID] hex:[ACTIVE_OPERATIONAL_DATASET_HEX] [SET
 
 The command passes when CHIP Tool reports successful commissioning and the NX serial log reports that the device joined the Matter fabric and Thread network.
 
-:::warning Test values
+:::warning[Test values]
+
 Never copy setup codes, discriminators, datasets, or certificates from a screenshot. Use values generated or assigned for the exact development image being tested.
+
 :::
 
 

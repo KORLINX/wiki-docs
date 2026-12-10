@@ -16,8 +16,10 @@ keywords:
 AS-613 provides application-specific modes for restroom monitoring, hospital-bed monitoring, and room presence tracking. The manual identifies Modes 11, 13, and 14 as option modes and notes that production availability depends on the license.
 
 :::danger
+
 Independent safety controls required
 Do not use AS-613 as the sole fall alarm, patient monitor, emergency-call system, pressure-ulcer prevention control, or life-safety detector. The supplied manual provides no medical-device approval, clinical validation, availability target, fault-detection mechanism, or safety integrity level.
+
 :::
 
 ## Confirm the license first
@@ -181,8 +183,10 @@ Vital work:
 Presence and non-detection times are three-digit hexadecimal minute fields. Extended output adds signed Y. Only the closest person's heart rate, breathing rate, and waveform fields are meaningful in `VITAL_WORK`.
 
 :::caution
+
 Mode 14 setup
 The Mode 14 description and initial-setup sections show different wall and ceiling default geometries. Query the active configuration with `info` and set the measured installation geometry. The command table marks `wave` unsupported in Mode 14, so do not enable it in this guide.
+
 :::
 
 ## Validation checklist

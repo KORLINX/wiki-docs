@@ -22,6 +22,8 @@ Deep-dive guides for experienced developers building production IoT deployments 
 
 ---
 
-:::info Coming Soon
+:::info[Coming Soon]
+
 Advanced tutorials are in development. Check back as products launch.
+
 :::

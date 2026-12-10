@@ -27,8 +27,10 @@ You need:
 - The unit's firmware and license information, if available
 
 :::caution
+
 Use the documented electrical interface
 AS-614 uses 3.3 - 7.0 VDC for module power and the protocol section specifies 3.3 V UART. Do not treat the supply voltage as the UART logic voltage.
+
 :::
 
 ## Step 1: Identify the connector and Pin 1
@@ -36,8 +38,10 @@ AS-614 uses 3.3 - 7.0 VDC for module power and the protocol section specifies 3.
 Use the [manual signal table](./Overview#pin-map) and confirm Pin 1 on the actual board before wiring. P1 is the eight-pin 2.54 mm header; P2 is the six-pin connector. The required signals are VCC, GND, UART TX, and UART RX. Keep NRST open or high for normal operation.
 
 :::caution
+
 Pin 1 orientation requires confirmation
 Manual v5.00 page 2 places P1 Pin 1 at the bottom of the header, near the square pad. The supplied Pin List artwork numbers it from the top. Confirm the production revision before applying power; do not combine the two orientations. The signal table follows the manual.
+
 :::
 
 ## Step 2: Wire power and UART
@@ -103,8 +107,10 @@ info
 The manual recommends resetting after changing modes or settings because retained values can affect detection. `reset` restarts the module while keeping settings. `freset` restores all factory settings and should be reserved for a controlled validation workflow.
 
 :::warning
+
 Persistent configuration
 Changed settings are retained after power cycling. Record the original configuration before using `freset` or changing production units.
+
 :::
 
 ## Step 6: Start wall-position output

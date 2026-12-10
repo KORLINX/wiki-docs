@@ -20,9 +20,11 @@ This tutorial prepares the tools required to build, flash, debug, and test a Mat
 
 By the end of this tutorial, the selected SDK and matching toolchain will be installed, SEGGER J-Link will be ready, and the host computer will be prepared to connect to the NX development board through its approved SWD and serial interfaces.
 
-:::caution 
+:::caution
+
 Use the validated release
 This draft uses nRF Connect SDK v3.4.0 as the working baseline from the supplied Nordic training material. KORLINX R&D must confirm the final SDK version, Matter source location, board target, J-Link configuration, and supported host operating systems before publication.
+
 :::
 
 ## What you will prepare
@@ -75,8 +77,10 @@ Use a host operating system supported by the approved nRF Connect SDK release, S
 />
 
 :::note
+
 Quick Start availability
 The supplied Nordic training material demonstrates Quick Start with an nRF54LM20 DK. It does not confirm that Quick Start provides a package for NX15 or NX40. The Quick Start application must remain optional until KORLINX validates the board and firmware package.
+
 :::
 
 ## Step 2: Install Visual Studio Code
@@ -230,8 +234,10 @@ J-Link> Exit
 ```
 
 :::caution
+
 Target power
 Do not use the J-Link probe to power the NX development board unless the approved hardware guide explicitly permits it. `VTref` is used to detect the target reference voltage and must be connected as specified in the board connection guide.
+
 :::
 
 <img
@@ -271,8 +277,10 @@ Flow control: [CONFIRM]
 ```
 
 :::note
+
 Serial interface
 Do not assume that the J-Link USB connection automatically provides the NX serial-log port. J-Link virtual COM support depends on the probe model and the NX hardware connection.
+
 :::
 
 ## Expected result

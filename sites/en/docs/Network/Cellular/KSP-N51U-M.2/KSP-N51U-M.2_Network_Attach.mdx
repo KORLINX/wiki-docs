@@ -10,7 +10,9 @@ keywords: [KSP-N51U-M.2, network attach, Serial Modem, LTE-M, NB-IoT, XSYSTEMMOD
 The **KSP-N51U-M.2** runs Nordic Semiconductor's **Serial Modem** firmware and is controlled over UART with `AT` commands. It is set up to **attach to the cellular network automatically at power-on** — for most users there is nothing to configure.
 
 :::tip
+
 Most of the time you don't need this page — power the module and wait, and it attaches on its own. Come here only for the exceptions: to **confirm** the attach, to **switch the radio mode** (LTE-M vs NB-IoT), or to **attach manually** with a custom APN.
+
 :::
 
 ---
@@ -25,7 +27,9 @@ Most of the time you don't need this page — power the module and wait, and it 
 | 4 | Confirm data connection | `AT+CGPADDR` | Module has an assigned IP address |
 
 :::note
+
 Steps 2–4 are **checks**, not configuration. You only need the [manual attach](#manual-attach) section for uncommon situations such as a custom APN or a specific radio mode.
+
 :::
 
 ---
@@ -75,7 +79,9 @@ OK
 ```
 
 :::tip
+
 Aim for **RSRP better than −110 dBm**. An assigned IP from `AT+CGPADDR` confirms the data connection is up.
+
 :::
 
 ---
@@ -104,6 +110,7 @@ AT%XSYSTEMMODE=0,1,0,0     NB-IoT only
 ```
 
 :::caution
+
 Change the system mode with the radio **off**, then bring it back online:
 
 ```text
@@ -111,6 +118,7 @@ AT+CFUN=4                 Go offline
 AT%XSYSTEMMODE=1,1,0,1    Set the radio mode
 AT+CFUN=1                 Go online; attach begins
 ```
+
 :::
 
 ---
@@ -155,7 +163,9 @@ AT+CEREG?                        Poll until status is 1 or 5
 | Registered but no IP | PDP context inactive | Re-check the APN; confirm the plan allows data |
 
 :::tip
+
 For registration error codes in depth, see the [FAQ](./KSP-N51U-M.2_FAQ).
+
 :::
 
 ---

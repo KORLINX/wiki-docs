@@ -43,8 +43,10 @@ The manual does not define the commands that select zone output or the `*` and `
 Use `rotate 0|90|180|270` to align the reported coordinates with the physical board orientation. In supported wall profiles, `walltilt 0..45` compensates a downward mounting angle.
 
 :::note
+
 Coordinate quality
 The manual says X-axis detection performance is relatively better than Y- or Z-axis performance. Validate every coordinate axis and sign after installing the final enclosure.
+
 :::
 
 ![AS-613 wall and ceiling installation coordinates](/img/Sensor/Radars/AS-613/as613-coordinate-system-1.png)
@@ -226,8 +228,10 @@ Recommended sequence:
 5. Validate both false-target rejection and desired-target detection.
 
 :::caution
+
 Exclusion-zone command forms
 The exclusion-zone overview documents `exzset <cx> <cz> [hx] [hz]` and `exzpick <target_num> [hx] [hz]`. The command table also presents slot-oriented forms. Query stored zones with `exzinfo` after each change and avoid scripting slot allocation from an undocumented assumption.
+
 :::
 
 ![AS-613 exclusion-zone center and half-width geometry](/img/Sensor/Radars/AS-613/as613-exclusion-zone.png)

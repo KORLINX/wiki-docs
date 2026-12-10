@@ -37,8 +37,10 @@ The AS-614 manual does not document a baud-rate command or alternative supported
 The protocol specifies 3.3 V UART, then says 1.8 V, 3.3 V, and 5 V signal interfaces are possible. It does not define whether the pins are directly tolerant, translated, or dependent on a hardware configuration.
 
 :::caution
+
 Use 3.3 V TTL UART by default
 Do not connect a 5 V UART directly unless the exact production hardware has documented level compatibility. The module power range of 3.3-7.0 V does not define UART pin tolerance.
+
 :::
 
 ## Command transaction model
@@ -86,8 +88,10 @@ Most documented frames end with `!`. Read UART as a byte stream:
 Do not assign marker meanings globally. For example, `<` and `>` are occupancy packets in Modes 3/4, while the Mode 10 raw-data example also uses angle brackets.
 
 :::warning
+
 Mode 10 requires a separate parser decision
 The raw-data section shows `<...>`, the mode summary shows `[...]`, and the general protocol says packets end with `!`. Confirm real licensed-firmware output before implementing Mode 10 framing.
+
 :::
 
 ![AS-614 host UART parser flow](/img/Sensor/Radars/AS-614/as614-uart-flow.png)

@@ -30,7 +30,9 @@ Use the following flow for first-time bring-up.
 | 9 | Continue network and GNSS checks | Module is ready for LTE-M / NB-IoT testing |
 
 :::tip
+
 For the first bring-up, verify the UART path first. A simple `AT` → `OK` response confirms that the module is powered and the host UART path is working.
+
 :::
 
 ---
@@ -88,7 +90,9 @@ The KSP-N51U-M.2 hardware provides a compact M.2 slot-type LTE-M / NB-IoT module
 The module uses a **U.FL** antenna connector. Connect the LTE antenna before starting cellular network tests.
 
 :::tip
+
 Use proper U.FL handling tools or careful hand pressure when connecting the antenna cable. Avoid twisting or lifting the connector at an angle.
+
 :::
 
 ### M.2 Connector
@@ -103,7 +107,9 @@ KSP-N51U-M.2 uses an **M.2 2230 Key E pluggable** connection. It is intended for
 | Power input | 3.3 V DC from the host board |
 
 :::caution
+
 Do not insert or remove the module while the host board is powered. Power off the host board before installing, removing, or reseating the M.2 module.
+
 :::
 
 ---
@@ -168,7 +174,9 @@ Use these pins for a basic power and UART communication test.
 | Power control | 56 | PWR_EN | Host power enable control, if used |
 
 :::caution
+
 Confirm the M.2 socket orientation and carrier board schematic before applying power. Incorrect 3.3 V or GND routing may damage the module.
+
 :::
 
 ---
@@ -187,7 +195,9 @@ Prepare the following items before installing the module.
 | Serial terminal | PC tool or host software used to send AT commands |
 
 :::caution
+
 Before powering on, confirm the M.2 socket compatibility, module seating, antenna connection, Nano USIM preparation, and 3.3 V power design.
+
 :::
 
 ---
@@ -251,7 +261,9 @@ AT
 A normal AT command interface should return an `OK` response when the host UART communication is working.
 
 :::tip
+
 If there is no response, check that the host board exposes the module UART interface correctly and that the module receives stable 3.3 V power.
+
 :::
 
 ---

@@ -13,7 +13,9 @@ import YouTubeEmbed from '@site/src/components/YouTubeEmbed';
 This guide introduces **nRF Connect SDK and Zephyr RTOS for DEV-NX40**, using **UF2 firmware upload over USB**. It follows the technical progression of Nordic Developer Academy: understand the SDK, build an application, describe hardware, configure software, and add peripherals and concurrent tasks.
 
 :::info[Board support]
+
 NX40 board support is provided by [NX-Zephyr-Samples](https://github.com/KORLINX/NX-Zephyr-Samples). Use board target `nx40/nrf52840` with nRF Connect SDK v3.3.1, the tested release.
+
 :::
 
 ![NX40 nRF Connect SDK and Zephyr platform illustration](/img/bluetooth/nx40/assets/nx40-ncs-overview.png)
@@ -127,7 +129,9 @@ The `nx40/nrf52840` target is not part of a standard nRF Connect SDK installatio
 4. Record the clone's absolute path. This guide refers to that path as `<repo>`.
 
 :::note
+
 `<repo>` is a placeholder, not a literal directory name. For example, use `/home/user/NX-Zephyr-Samples` on Linux or `C:/work/NX-Zephyr-Samples` on Windows. A path without spaces is the simplest choice for build arguments.
+
 :::
 
 ## Select the NX40 hardware definition
@@ -156,7 +160,9 @@ Do not substitute `nrf52840dk/nrf52840` just to make compilation succeed. A buil
 Use the drive name reported by your board; it depends on the installed bootloader. UF2 upload uses the native USB bootloader's mass-storage interface. DEV-NX40 revision `261002` has no onboard USB-to-UART bridge; use firmware-enabled USB CDC or an external adapter for console access.
 
 :::caution[Bootloader-compatible firmware]
+
 Use the NX40 board package's application flash layout and UF2 settings. Generating a `.uf2` file alone does not make an arbitrary Zephyr image compatible with the installed bootloader. Preserve the bootloader and its reserved flash regions.
+
 :::
 
 ## Build your first application
@@ -214,11 +220,15 @@ The repository cloned in [Get the NX40 board module](#get-the-nx40-board-module)
 4. Open the DEV-NX40 USB serial port to see the output.
 
 :::note
+
 `west flash -r uf2` can report a `FileNotFoundError` after the copy, because the bootloader resets as soon as it receives the image. The image is programmed when DEV-NX40 restarts and its USB serial port reappears.
+
 :::
 
 :::tip
+
 Samples built from this repository reboot into the bootloader when the USB serial port is opened at 1200 baud and closed, so you do not need to press reset for the next upload. On Linux: `stty -F /dev/ttyACM0 1200`.
+
 :::
 
 ### Available samples
@@ -240,7 +250,9 @@ Samples built from this repository reboot into the bootloader when the USB seria
 Each sample folder contains a `README.rst` with its requirements, build command, and expected behavior.
 
 :::caution
+
 The `qspi_flash` sample erases the entire 32 Mbit external Flash. Do not run it on a board whose 32 Mbit external Flash contents you need to keep.
+
 :::
 
 ## Onboard LED

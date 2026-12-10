@@ -10,7 +10,9 @@ keywords: [KSE-91A, network attach, Serial Modem, LTE-M, NB-IoT, XSYSTEMMODE, CE
 The **KSE-91A** is an external LTE-M / NB-IoT modem running Nordic Semiconductor's **Serial Modem** firmware, controlled with `AT` commands over its USB-C / UART / RS232 / RS485 interface. It is set up to **attach to the cellular network automatically at power-on**, and its built-in display shows the progress — for most users there is nothing to configure.
 
 :::tip
+
 Most of the time you don't need this page — power the modem, connect the antenna, and watch the display reach **Connected**. Come here only to **confirm** the attach over AT, to **switch the radio mode** (LTE-M vs NB-IoT), or to **attach manually** with a custom APN.
+
 :::
 
 {/* ---
@@ -25,7 +27,9 @@ Follow along as the modem is connected: antenna, SIM, power, and the host serial
 </video>
 
 :::note
+
 Recording placeholder — drop the clip at `static/video/KSE-91A/hw-connect.mp4`. See [Quick Start](./KSE-91A_Quick_Start) for the step-by-step wiring reference.
+
 :::
 
 --- */}
@@ -42,7 +46,9 @@ At power-on the modem brings up the radio and registers on the network on its ow
 | **Connected** | ✅ Online and attached — normal operating state |
 
 :::tip
+
 The **Connecting** screen is normal during startup. Wait until the modem reaches **Connected** or shows a clear fault screen (see [Troubleshooting](#troubleshooting)).
+
 :::
 
 ---
@@ -86,7 +92,9 @@ OK
 ```
 
 :::tip
+
 Aim for **RSRP better than −110 dBm**. An assigned IP from `AT+CGPADDR` confirms the data connection is up.
+
 :::
 
 ---
@@ -115,6 +123,7 @@ AT%XSYSTEMMODE=0,1,0,0     NB-IoT only
 ```
 
 :::caution
+
 Change the system mode with the radio **off**, then bring it back online:
 
 ```text
@@ -122,6 +131,7 @@ AT+CFUN=4                 Go offline
 AT%XSYSTEMMODE=1,1,0,1    Set the radio mode
 AT+CFUN=1                 Go online; attach begins
 ```
+
 :::
 
 ---
@@ -140,7 +150,9 @@ Walkthrough of the manual attach sequence over the serial console.
 </video>
 
 :::note
+
 Recording placeholder — drop the clip at `static/video/KSE-91A/network-attach.mp4`.
+
 :::
 */}
 
@@ -182,7 +194,9 @@ AT+CEREG?                        Poll until status is 1 or 5
 | Registered but no IP | PDP context inactive | Re-check the APN; confirm the plan allows data |
 
 :::tip
+
 For registration error codes in depth, see the [FAQ](./KSE-91A_FAQ).
+
 :::
 
 ---
