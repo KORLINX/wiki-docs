@@ -16,8 +16,10 @@ keywords:
 AS-613 provides two default vital-sign modes and one licensed advanced mode. All three associate valid vital-sign output with the closest detected person. A closer moving person, pet, fan, curtain, or object can take priority and invalidate the intended subject's data.
 
 :::danger
+
 Evaluation data, not diagnosis
 The supplied manual does not provide medical-device certification or clinical validation. Do not use AS-613 output alone for diagnosis, treatment, emergency response, apnea alarms, or life-safety decisions.
+
 :::
 
 ## Select a mode
@@ -215,8 +217,10 @@ Waveform, normal:
 Adds heart pulse (`F`) and respiration waveform (`GGG`). Extended packets add X, Y, Z, and power fields. See [Command and Data Reference](./Command_and_Data_Reference) for the complete layouts.
 
 :::caution
+
 Fixed-width HRV fields
 The manual allocates two decimal digits for RMSSD and SDNN and does not define overflow, saturation, invalid, or unavailable encodings. Treat values outside the documented fields as unsupported input.
+
 :::
 
 ## Range-limit commands

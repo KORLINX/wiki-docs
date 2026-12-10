@@ -28,6 +28,8 @@ All KORLINX cellular and WiFi modules include built-in TLS stacks and MQTT clien
 
 ---
 
-:::info Coming Soon
+:::info[Coming Soon]
+
 Detailed cloud integration tutorials are in development.
+
 :::

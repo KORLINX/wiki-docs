@@ -23,10 +23,12 @@ Low Power Wide Area Network (LPWAN) technologies are designed for battery-powere
 | **Sigfox** | Ultra-narrowband | 10–50 km | 100 bps | Star | Unlicensed (ISM) |
 | **Zigbee** | IEEE 802.15.4 | 10–100 m | 250 kbps | Mesh | 2.4 GHz unlicensed |
 
-:::tip Choosing an LPWAN Technology
+:::tip[Choosing an LPWAN Technology]
+
 - **LoRaWAN**: Best for private/public networks, moderate data, global ecosystem.
 - **Sigfox**: Lowest power, minimal data (12 bytes/message), managed network service.
 - **Zigbee**: Short-range mesh, suitable for building automation and home IoT.
+
 :::
 
 ---

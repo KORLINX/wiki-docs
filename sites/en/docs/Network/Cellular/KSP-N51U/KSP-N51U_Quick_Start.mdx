@@ -29,7 +29,9 @@ Use the following flow for first-time bring-up.
 | 8 | Continue network and GNSS checks | Module is ready for LTE-M / NB-IoT testing |
 
 :::tip
+
 For the first bring-up, verify the UART path first. A simple `AT` → `OK` response confirms that power, GND, and UART wiring are working.
+
 :::
 
 ---
@@ -93,7 +95,9 @@ The KSP-N51U hardware provides a compact internal LTE-M / NB-IoT module form fac
 The KSP-N51U uses a **U.FL** antenna connector. Connect the LTE antenna before starting cellular network tests. If your application uses GNSS, make sure the antenna design and placement support the required GNSS performance.
 
 :::tip
+
 For better signal quality, keep the antenna away from large metal objects and place it where cellular reception is available.
+
 :::
 
 ### Host Connection
@@ -101,7 +105,9 @@ For better signal quality, keep the antenna away from large metal objects and pl
 The module connects to the host system through a **2.54 header pin type** connection. Use the hardware reference or board design file for the exact pin assignment before wiring.
 
 :::caution
+
 Do not assume the pin order from the product photo alone. Always verify the pinout from the official hardware reference or board design before applying power.
+
 :::
 
 ### Pin List
@@ -128,7 +134,9 @@ Use these pins for a basic power and UART communication test.
 | Reset | J2-7 | nReset | Host reset control, if used |
 
 :::caution
+
 Confirm the J1/J2 orientation on the actual PCB or carrier board before wiring 3.3–5V and GND. Incorrect power wiring may damage the module.
+
 :::
 
 ---
@@ -184,7 +192,9 @@ Prepare the following items before wiring the module.
 | Serial terminal | PC tool or host software used to send AT commands |
 
 :::caution
+
 Before powering on, confirm the supply voltage, common GND, UART wiring, and antenna connection. Incorrect power wiring may damage the module.
+
 :::
 
 ---
@@ -196,7 +206,9 @@ Before powering on, confirm the supply voltage, common GND, UART wiring, and ant
 Connect the LTE antenna to the **U.FL** antenna connector before running network tests.
 
 :::tip
+
 For better signal quality, keep the antenna away from large metal objects and place it where cellular reception is available.
+
 :::
 
 ### 2. Prepare the Nano USIM
@@ -220,7 +232,9 @@ KSP-N51U is controlled by **AT-COMMAND (UART)**. Connect the module UART interfa
 | J1-3 or J1-4 | GND | Host GND |
 
 :::note
+
 The exact physical pin location depends on your carrier board or product design. Use the official pinout before wiring.
+
 :::
 
 ### 4. Apply Power
@@ -251,7 +265,9 @@ AT
 A normal AT command interface should return an `OK` response when the host UART communication is working.
 
 :::tip
+
 If there is no response, check power, common GND, UART TX/RX direction, and the serial port settings used by your host firmware or test tool.
+
 :::
 
 ---

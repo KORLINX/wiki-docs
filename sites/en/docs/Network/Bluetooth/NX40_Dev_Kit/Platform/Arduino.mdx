@@ -19,6 +19,7 @@ import YouTubeEmbed from '@site/src/components/YouTubeEmbed';
 The procedure targets the **DEV-NX40 development board**. A bare NX40 module requires a carrier board, a valid power design, USB or SWD access, and the KORLINX UF2/DFU bootloader before the Arduino upload workflow can be used.
 
 :::info
+
 BSP source baseline
 This page uses the identifiers published by the KORLINX BSP:
 
@@ -26,6 +27,7 @@ This page uses the identifiers published by the KORLINX BSP:
 - Board: **NX40 nRF52840**
 - FQBN: `korlinx:nrf52:nx40`
 - BSP release used as the documentation baseline: [`1.0.2`](../NX40_Dev_Kit_Overview#tested-arduino-bsp-version)
+
 :::
 
 <img
@@ -76,8 +78,10 @@ The BSP repository provides host-tool definitions for Windows, macOS, and Linux.
 | Optional debug probe | Required only to [install or recover the bootloader over SWD](#step-0-install-or-recover-the-bootloader-if-needed) |
 
 :::tip
+
 Use a data-capable USB cable
 Some USB cables provide power only. If the board powers up but no serial port appears, test with a known data cable and a direct USB port on the computer.
+
 :::
 
 ### Required software
@@ -112,8 +116,10 @@ These entry methods are documented in the [KORLINX bootloader README](https://gi
 4. Connect the probe to the host and power the target using the approved arrangement. Connect only the intended programming target for the command below.
 
 :::warning
+
 Full-chip erase
 The following command erases the entire chip, including existing application firmware and stored data. Preserve anything needed before programming. Run it only when bootloader installation or recovery is required.
+
 :::
 
 5. From the directory containing the HEX image, run the command documented by KORLINX:
@@ -170,6 +176,7 @@ This is the [tested BSP version for the NX40 guides](../NX40_Dev_Kit_Overview#te
 *Confirm that KXBoards nRF52 is installed before selecting the NX40 target.*
 
 :::note
+
 Linux uploader requirement
 The KORLINX repository instructs Linux users to install the serial DFU uploader separately:
 
@@ -180,6 +187,7 @@ pip3 install --user adafruit-nrfutil
 If Python reports an externally managed environment, install the uploader in a virtual environment and make its executable available in the IDE's `PATH`. Do not override the system Python protection.
 
 After installation, restart Arduino IDE. If upload still reports that `adafruit-nrfutil` cannot be found, confirm that the Python user binary directory is in `PATH`.
+
 :::
 
 ## Step 4: Connect DEV-NX40
@@ -189,8 +197,10 @@ After installation, restart Arduino IDE. If upload still reports that `adafruit-
 3. Confirm that the onboard LED lights up **blue** when DEV-NX40 is connected by USB cable.
 4. Wait for the operating system to enumerate the USB device and serial port.
 
-:::note Native USB modes
+:::note[Native USB modes]
+
 DEV-NX40 revision `261002` has no onboard FTDI USB-to-UART bridge. CN1 can enumerate as a bootloader port or an application USB CDC port, depending on the active firmware mode.
+
 :::
 
 ![DEV-NX40 connected to a laptop using a USB data cable](/img/bluetooth/nx40/assets/dev-nx40-usb-connection.png)
@@ -325,8 +335,10 @@ The BSP provides `LED_BUILTIN` / `LED_RED`, `LED_BLUE`, `LED_GREEN`, `LED_RUN`, 
 | `A7` / `PIN_VBAT` | Battery-divider input | P0.31; not a general external analog input |
 
 :::caution
+
 Check the hardware guide before wiring
 This table reports the BSP's software mapping. Use the released DEV-NX40 [hardware guide](../Hardware), including its [LED and button mapping](../Hardware#leds-and-buttons), to identify physical GPIOs, connector positions, supply rails, reserved signals, and safe electrical limits.
+
 :::
 
 ## NX40 code examples
@@ -368,8 +380,10 @@ Open an example, save a copy, then confirm any external wiring against the NX40 
 | Serial Monitor is blank | Reopen the port after upload, select 115200 baud, reset the board, and confirm the TinyUSB include is present |
 
 :::warning
+
 Bootloader recovery changes device flash
 Bootloader installation or recovery over SWD can erase existing firmware. Follow [Step 0](#step-0-install-or-recover-the-bootloader-if-needed) and confirm the target device before programming.
+
 :::
 
 ![NX40 serial-port transition during a normal USB DFU upload](/img/bluetooth/nx40/assets/nx40-usb-dfu-port-transition.svg)

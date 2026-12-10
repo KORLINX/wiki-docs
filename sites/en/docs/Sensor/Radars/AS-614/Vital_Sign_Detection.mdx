@@ -16,8 +16,10 @@ keywords:
 AS-614 provides two default vital-sign modes and one licensed advanced mode. All three associate valid vital-sign output with the closest detected person. Closer motion, another person, a pet, a fan, or an intervening object can invalidate the intended subject's output.
 
 :::danger
+
 Evaluation data, not diagnosis
 The supplied manual does not provide medical-device certification or clinical validation. Do not use AS-614 output alone for diagnosis, treatment, emergency response, apnea alarms, or life-safety decisions.
+
 :::
 
 Send setup commands more than 500 ms apart. After changing settings, reset and wait for readable output before continuing.
@@ -216,8 +218,10 @@ Waveform, normal:
 Fields include state, heart rate, breathing rate, two-digit RMSSD, two-digit SDNN, and option data. The waveform packet adds heart pulse (`F`) and a two-digit respiration waveform (`GG`). Extended variants add X, Y, Z, and power.
 
 :::caution
+
 Fixed-width advanced fields
 RMSSD and SDNN are limited to two decimal characters, and the Mode 11 waveform is also documented as two characters. The manual does not define overflow, saturation, unavailable, or invalid encodings. Reject values outside the documented grammar and request firmware clarification for production interpretation.
+
 :::
 
 ## Evaluate output quality

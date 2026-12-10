@@ -29,7 +29,9 @@ Use the following flow for first-time operation.
 | 8 | Hold the button while powering on | Opens **Interface Configuration** |
 
 :::tip
+
 For normal use, start from the **Home / Connected** screen. Use **short press** to switch to Location and **long press** to open Diagnostics.
+
 :::
 
 ## Video Guide
@@ -82,7 +84,9 @@ The KSE-91A hardware provides external LTE/GNSS antenna connectors, a USB Type-C
 </div>
 
 :::tip
+
 Connect the LTE/GNSS antennas before powering on the module. A missing or loose antenna may cause weak signal, slow connection, or GPS fix issues.
+
 :::
 
 ### USB Type-C Connection
@@ -104,7 +108,9 @@ The KSE-91A supports communication with a PC through the USB Type-C connector.
 To use USB Type-C, connect the KSE-91A to the PC using a USB Type-C cable, then open the corresponding serial or communication port on the PC.
 
 :::note
+
 Keep the latest catalog as the primary source for product specifications. The USB Type-C connection description is provided as a connection reference.
+
 :::
 
 ### Host Connector
@@ -250,7 +256,9 @@ Prepare the following items before using the KSE-91A.
 | Serial terminal or host application | Used to send AT commands and check communication |
 
 :::caution
+
 Do not power on the module until the required antenna and host/power connections are prepared.
+
 :::
 
 ---
@@ -272,7 +280,9 @@ Connect the external LTE/GNSS antennas securely to the SMA antenna connectors.
 Prepare a Nano USIM that supports the intended LTE-M / NB-IoT network service.
 
 :::note
+
 If the SIM is missing or cannot be detected, the module shows the **Check SIM** screen during startup.
+
 :::
 
 ### 3. Connect USB Type-C or Host Interface
@@ -306,7 +316,9 @@ KSE-91A supports AT command control through the available host interface dependi
 Open the serial terminal or host application connected to the KSE-91A, then send a basic AT command:
 
 :::note
+
 AT
+
 :::
 
 A normal AT command interface should return an `OK` response when the host communication path is working.
@@ -332,7 +344,9 @@ The module displays several screens during power-on and cellular network attachm
 | Service Error | Appears if service is refused or fails | Network was reached, but the connection failed | Check SIM plan/service and collect Diagnostics information |
 
 :::tip
+
 The **Connecting** screen is normal during startup. Wait until the module reaches **Connected** or shows a clear fault screen.
+
 :::
 
 ---
@@ -444,7 +458,9 @@ KSE-91A uses a single button. The button behavior depends on the screen currentl
 | Hold at power-on | Hold the button while powering on the module | Enter Interface Configuration |
 
 :::note
+
 The button action is **context-based**. Always check the current screen before pressing the button.
+
 :::
 
 ### Action on Current Screen
@@ -459,7 +475,9 @@ The button action is **context-based**. Always check the current screen before p
 | No input in Diagnostics | — | — | Automatically exits after about 30 seconds |
 
 :::note
+
 Fault screens interrupt automatically. If a problem occurs, such as **Check SIM** or **Service Error**, the module shows the fault screen regardless of which screen you were viewing.
+
 :::
 
 ---
@@ -473,7 +491,9 @@ Fault screens interrupt automatically. If a problem occurs, such as **Check SIM*
 />
 
 :::tip
+
 Open Location page: Short press from the Home / Connected screen.
+
 :::
 
 ### How to access this screen
@@ -509,7 +529,9 @@ The **Location** screen shows GPS-related information in one fixed layout. The d
 | Long press | Open Diagnostics |
 
 :::note
+
 GPS acquisition may take several minutes. GPS and cellular may share antenna resources, so GPS activity can briefly affect cellular activity. This is normal.
+
 :::
 
 ---
@@ -523,7 +545,9 @@ GPS acquisition may take several minutes. GPS and cellular may share antenna res
 />
 
 :::tip
+
 Open Diagnostics page: Long press from the Home / Connected or Location screen.
+
 :::
 
 ### How to access Diagnostics
@@ -562,7 +586,9 @@ Diagnostics provide **read-only** technical values for installers and support. O
 | GPS | Full-precision latitude/longitude, altitude, accuracy, speed |
 
 :::info
+
 Use Diagnostics when you need to collect technical information for installation, field support, or troubleshooting.
+
 :::
 
 ---
@@ -576,7 +602,9 @@ Use Diagnostics when you need to collect technical information for installation,
 />
 
 :::tip
+
 Open Interface Configuration: Hold the button while powering on the module.
+
 :::
 
 ### How to access Interface Configuration
@@ -604,7 +632,9 @@ This mode is used to select the host communication interface.
 After selecting a new interface, the module displays a confirmation screen and restarts.
 
 :::caution
+
 After changing the module interface, configure the host equipment to use the same interface. If the host and module interfaces do not match, communication will not work.
+
 :::
 
 ---

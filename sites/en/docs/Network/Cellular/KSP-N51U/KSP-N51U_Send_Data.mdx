@@ -21,7 +21,9 @@ This guide walks through a simple **MQTT publish** workflow:
 The KSP-N51U is controlled by **AT-COMMAND over UART**, and the product platform supports protocols such as **MQTT, CoAP, HTTP, and LwM2M**. This page focuses on MQTT because it is one of the most common telemetry paths for cellular IoT devices.
 
 :::note
+
 This page is a practical send-data workflow. It is not a full AT command reference. Always check the Serial Modem command reference for the exact syntax supported by the firmware version running on your KSP-N51U.
+
 :::
 
 ---
@@ -42,7 +44,9 @@ Before continuing, complete **Network Attach** and confirm the following items.
 | Broker information | MQTT broker settings | Hostname, port, username/password if required |
 
 :::tip
+
 If the module does not have an IP address yet, finish [Network Attach](./KSP-N51U_Network_Attach) first.
+
 :::
 
 This page keeps the same idea, but refers to **Network Attach** as the owner of registration details. This avoids repeating the full CEREG explanation in multiple pages.
@@ -62,7 +66,9 @@ Use the following flow to publish one test message to an MQTT broker.
 | 5 | Disconnect | `AT#XMQTTCON=0` | `OK`, then disconnect event |
 
 :::note
+
 `OK` confirms that the publish command was accepted by the AT interface. For QoS 1 or QoS 2, check the MQTT event acknowledgement. For final confirmation, verify the message at the broker or subscriber side.
+
 :::
 
 ---
@@ -86,7 +92,9 @@ The parameters are:
 | Clean session | `1` | Use a clean session. Use `0` for persistent session if your broker workflow requires it. |
 
 :::note
+
 `AT#XMQTTCFG` also supports the optional **clean session** parameter. The example now includes it explicitly so the behavior is clear.
+
 :::
 
 ---
@@ -120,7 +128,9 @@ The parameters are:
 | Negative result value | Connection failed; check broker, port, credentials, TLS, or network path |
 
 :::note
+
 For TLS, use the TLS MQTT port, commonly `8883`, and provide the security tag configured for the broker certificate if your firmware and broker setup require it.
+
 :::
 
 ---
@@ -145,7 +155,9 @@ The parameters are:
 | Retain | `0` | `0` = do not retain, `1` = broker retains the message |
 
 :::note
+
 The maximum payload size depends on the Serial Modem firmware version. In Nordic NCS 3.x documentation, the non-empty `AT#XMQTTPUB` payload size is up to **1024 bytes**. Check the command reference for the exact firmware version used by your KSP-N51U.
+
 :::
 
 ### QoS and Publish Acknowledgement
@@ -159,9 +171,11 @@ The QoS parameter uses MQTT QoS values `0`, `1`, or `2`.
 | `2` | QoS 2 publish flow | `#XMQTTEVT: 4,0`, then `#XMQTTEVT: 6,0` |
 
 :::note
+
 The Serial Modem MQTT client uses MQTT QoS values, but it does not fully guarantee retransmission or delivery behavior according to MQTT v3.1.1 QoS classes. For reliable application behavior, verify delivery at the broker or application layer.
 
 For QoS 2, the module may report `#XMQTTEVT: 4,0` followed by `#XMQTTEVT: 6,0`.
+
 :::
 
 ---
@@ -183,7 +197,9 @@ online
 ```
 
 :::tip
+
 Use an external subscriber during first testing. It helps confirm that the message reached the broker, not only that the AT command returned `OK`.
+
 :::
 
 ---
@@ -271,7 +287,9 @@ OK
 | MQTT client disconnects cleanly | `AT#XMQTTCON=0` | Disconnect event is reported |
 
 :::note
+
 Publish acceptance and broker-side delivery are separated into two checkpoints.
+
 :::
 
 ---
@@ -359,7 +377,9 @@ Your <b>KSP-N51U</b> module is now sending data through the cellular network. Yo
 | Incoming message is not received | Not subscribed, wrong topic, or broker permission issue | Check `AT#XMQTTSUB`, topic name, and broker ACL |
 
 :::note
+
 The FAQ page may contain deeper troubleshooting once it is completed. Until then, keep this page focused on MQTT send-data checks and use [Network Attach](./KSP-N51U_Network_Attach) for registration and IP-related issues.
+
 :::
 
 ---
@@ -376,7 +396,9 @@ Suggested example names:
 | `mqtt_subscribe` | Subscribe to a command topic and receive messages |
 
 :::note
+
 This statement is now softer because the availability, naming, or visibility of the sample repository may depend on the project setup. If the repository is private or not yet published, the command sequence above remains the reference workflow.
+
 :::
 
 ---
@@ -441,7 +463,9 @@ The Serial Modem firmware can support more than MQTT depending on the firmware b
 | GNSS | Position acquisition | GNSS guide or sample |
 
 :::note
+
 Keep this page focused on MQTT send-data. Add separate task pages for HTTP, TCP/UDP socket, CoAP, and GNSS when those workflows are ready.
+
 :::
 
 ---

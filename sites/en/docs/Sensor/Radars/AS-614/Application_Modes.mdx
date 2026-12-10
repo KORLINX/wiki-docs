@@ -16,8 +16,10 @@ keywords:
 AS-614 provides four option modes that require a separate license: raw antenna data, advanced vital signs, restroom monitoring, and hospital-bed monitoring.
 
 :::danger
+
 Independent safety controls required
 Do not use AS-614 as the sole fall alarm, patient monitor, emergency-call system, pressure-ulcer prevention control, or life-safety detector. The supplied manual provides no medical-device approval, clinical validation, availability target, fault-detection mechanism, or safety integrity level.
+
 :::
 
 ## Confirm the license first
@@ -55,8 +57,10 @@ Mode 10 outputs signed real/imaginary sample pairs from selected receive antenna
 The output sequence follows antenna number, with 128 real/imaginary pairs for each selected antenna.
 
 :::caution
+
 Raw frame delimiter conflict
 The Mode 10 example shows a frame enclosed by `<` and `>`, while the mode summary says `[` and `]`. The protocol also says normal packets end in `!`, which does not match either raw-data form. Do not implement a production Mode 10 parser until the licensed firmware output is captured and the delimiter is confirmed.
+
 :::
 
 Send commands more than 500 ms apart and wait for the module to restart after reset.
@@ -124,8 +128,10 @@ Mode 12 is intended for one person. The manual says it will not function correct
 `BB` is breathing rate per minute. The manual calls `^ABB!` a five-byte packet and documents `^0!` as the vacancy output.
 
 :::caution
+
 Undefined state 1
 Do not assign a meaning to Mode 12 state `1`. Preserve and log it as an undocumented firmware state until R&D provides a definition.
+
 :::
 
 ## Mode 13: Hospital-bed ceiling mode

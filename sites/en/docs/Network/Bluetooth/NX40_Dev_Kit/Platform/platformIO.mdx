@@ -15,12 +15,14 @@ import YouTubeEmbed from '@site/src/components/YouTubeEmbed';
 Use **PlatformIO IDE in Visual Studio Code** to organize an Arduino-framework project for the **KORLINX DEV-NX40** development board. Install the KORLINX board package, create an NX40 project, and upload a Blink application. Then use the optional USB Serial example to verify communication.
 
 :::info
+
 Package baseline
 This guide uses [KORLINX-PlatformIO release 1.0.0](https://github.com/KORLINX/KORLINX-PlatformIO/tree/1.0.0), board ID `nx40`, and the Arduino framework. That release selects KORLINX Arduino core `1.0.2` and SoftDevice S140 `6.1.1`.
 
 The Arduino core matches the [tested BSP version for the NX40 guides](../NX40_Dev_Kit_Overview#tested-arduino-bsp-version).
 
 The repository reports tested USB upload. The screenshots in this guide show the documented `nx40_blink` project workflow; they do not constitute a separate physical hardware test.
+
 :::
 
 <img
@@ -254,8 +256,10 @@ If the bootloader is missing, follow [bootloader installation or recovery](./Ard
 </p>
 
 :::note
+
 Alternative upload methods
 The repository also lists `jlink`, `nrfjprog`, and `cmsis-dap` upload paths, plus the `bootloader` target. It explicitly marks these paths as untested on NX40. This guide uses the documented USB workflow.
+
 :::
 
 ## Step 8: Confirm the LED result

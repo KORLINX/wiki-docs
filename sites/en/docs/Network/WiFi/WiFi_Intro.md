@@ -24,8 +24,10 @@ KORLINX WiFi modules support the full IEEE 802.11 family — from classic 802.11
 | **802.11ax** | WiFi 6/6E | 9.6 Gbps | 2.4 / 5 / 6 GHz | ~30 m | OFDMA, WPA3, high density |
 | **802.11ah** | WiFi HaLow | 347 Mbps | Sub-1 GHz | ~1 km | Long range, low power |
 
-:::tip WiFi HaLow for IoT
+:::tip[WiFi HaLow for IoT]
+
 WiFi HaLow (802.11ah) operates in the sub-1 GHz band, providing **kilometer-range** coverage with significantly lower power consumption than standard WiFi — ideal for large-scale outdoor IoT deployments.
+
 :::
 
 ---

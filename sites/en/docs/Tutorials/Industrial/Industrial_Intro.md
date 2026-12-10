@@ -32,6 +32,8 @@ KORLINX modules with RS485 interfaces (e.g., KSE-91A) act as transparent serial-
 
 ---
 
-:::info Coming Soon
+:::info[Coming Soon]
+
 Industrial integration tutorials and reference architectures are in development.
+
 :::

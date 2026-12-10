@@ -41,8 +41,10 @@ Use `zone 0` for coordinate output and `zone 1` for coarse zone output. Use `ext
 AS-614 uses positive 0-180° angle values rather than signed angles. Left/down is near 0°, and right/up is near 180° according to the manual diagrams.
 
 :::note
+
 Mounting orientation
 The AS-614 command table does not document `rotate` or `walltilt`. Align the board mechanically with the intended coordinate frame and validate all axis signs after mounting.
+
 :::
 
 See the wall and ceiling diagrams in [Overview — Coordinate system](./Overview#coordinate-system). Configure coordinate limits in millimeters; position packets report centimeters. Verify physical axis directions after mounting.
@@ -227,8 +229,10 @@ Distance-based Modes 1-4 normally prioritize moving objects. The `static` comman
 When motion exists, moving targets are output first. Fixed objects are detected only when no moving target is detected. The manual says fixed-object output has Z distance only and no direction information, but it does not define a separate fixed-object packet layout.
 
 :::caution
+
 Use static detection sparingly
 The manual warns that enabling static-object detection can continuously report unwanted environmental objects. Test it in the final room and do not infer X/Y direction from a Z-only result.
+
 :::
 
 ## Detection limitations

@@ -37,8 +37,10 @@ The command table shows `921600` as the initial `baud` value. For initial connec
 The manual calls the interface "3.3 V level UART" but also says 1.8 V, 3.3 V, and 5 V signal interfaces are possible. This does not define whether the pins are tolerant, translated, configurable, or dependent on a hardware option.
 
 :::caution
+
 Use a 3.3 V TTL UART interface
 The protocol specifies 3.3 V UART. Its statement that 1.8 V, 3.3 V, and 5 V signal interfaces are possible does not describe direct pin tolerance or a level-shifting circuit.
+
 :::
 
 ## Command transaction model
@@ -62,8 +64,10 @@ The manual recommends several hundred milliseconds or more after reset-triggerin
 | `=Error!` | Internal failure such as flash write failure |
 
 :::note
+
 Echo and interleaving
 The source does not specify command echo, data/response interleaving, response timeout, retry policy, or atomicity during continuous output. A robust host parser must separate frames by start marker and `!`, handle partial reads, and treat unknown frames as errors rather than silently discarding them.
+
 :::
 
 ## Persistent and runtime settings
@@ -119,8 +123,10 @@ The source contains three statements:
 No USB class, VID/PID, enumeration, CDC baud behavior, firmware-update behavior, power negotiation, CC resistors, or simultaneous-power rules are provided.
 
 :::note
+
 USB behavior described by the manual
 The manual identifies USB-C as a power input and lists USB as an interface, but it does not document a USB class or host-side data procedure. Use UART for the documented command-and-data interface.
+
 :::
 
 ![AS-613 power, UART, USB-C, and GPIO interface paths](/img/Sensor/Radars/AS-613/as613-interface-paths.svg)

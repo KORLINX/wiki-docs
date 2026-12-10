@@ -17,8 +17,10 @@ keywords:
 AS-613 is a compact 60 GHz multi-channel FMCW radar module for indoor position, presence, and closest-person vital-sign sensing. It integrates a 1 TX/3 RX antenna system and signal-processing software on a 32 × 30 mm board and provides GPIO, TTL UART, optional USB-C hardware, and an indicator LED.
 
 :::note
+
 Official reference
 This page follows the AS-613 User Manual, Ver.1.3.1 Jul.2026. Where a command table differs from a product specification or protocol section, this documentation identifies the section used for setup.
+
 :::
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -45,8 +47,10 @@ Flat illustrations: [component side](/img/Sensor/Radars/AS-613/as-613-front-flat
 The photographs identify the physical board faces. Printed certification marks alone do not establish certification status.
 
 :::caution
+
 Connector-name difference
 The component-side silkscreen shows `P3` beside the 2.54 mm header and `P1` beside the board connector. The manual v1.3.1 describes `P1` as the 2.54 mm header and `P3` as the six-pin board connector. The pin map below follows the confirmed production-board reference: P3 is the header, with Pin 1 at the top in the illustrated orientation. The manual also places header Pin 1 at the opposite end; do not mix its orientation with this production pin map.
+
 :::
 
 ## Specifications
@@ -97,8 +101,10 @@ The connector names and orientation below follow the confirmed production pin ma
 The manual states that GPIO is an output by default: High when a target is detected and Low when no target is detected. When configured as input, the last character of the output data is described as being used for output, but the exact behavior is not defined clearly enough for implementation.
 
 :::note
+
 Electrical details not specified
 The manual does not define GPIO current limits, pull states, NRST timing, UART absolute maximum ratings, ESD limits, connector current ratings, or USB-C wiring.
+
 :::
 
 The manual names connector options `12507WS-H06G` and `12507WR-H06G`. These refer to the six-pin connector labeled P1 on the production board. Its connector illustration contains `12507WS-H60G`; use the part number from the written pin-description text when selecting the connector.
@@ -174,13 +180,17 @@ The order-information section defines the suffixes above. Availability and licen
 - The final detection range must be tested in the actual enclosure and installation environment.
 
 :::danger
+
 Not a medical or life-safety claim
 The supplied manual does not provide medical-device certification, clinical validation, or regulatory conformity evidence. Do not use AS-613 output alone for diagnosis, treatment, emergency response, fall protection, or other safety-critical decisions.
+
 :::
 
 :::warning
+
 Pacemakers and implantable devices
 The manual warns not to use the device within 20 cm of a pacemaker or other implantable medical device and instructs users to consult the physician or device manufacturer first.
+
 :::
 
 ## Next steps
