@@ -142,7 +142,7 @@ The cloned NX-Zephyr-Samples repository is a Zephyr module that provides the NX4
 | Console | Native USB CDC ACM, started by the board at boot |
 | Flash layout | Application at `0x26000` (792 KB), after the SoftDevice region used by the KORLINX UF2 bootloader |
 | UF2 output | Enabled by the board, family ID `0xADA52840` |
-| Module variant | External flash (32 Mbit) enabled; disable its node with an overlay on a no-flash module |
+| Module variant | 32 Mbit external Flash enabled; disable its node with an overlay on a module without this memory |
 
 Do not substitute `nrf52840dk/nrf52840` just to make compilation succeed. A build can succeed while using incompatible pins or flash settings.
 
@@ -228,7 +228,7 @@ Samples built from this repository reboot into the bootloader when the USB seria
 | [hello](https://github.com/KORLINX/NX-Zephyr-Samples/tree/main/samples/hello) | Console output with `printk` and the logging subsystem | Verified |
 | [uart](https://github.com/KORLINX/NX-Zephyr-Samples/tree/main/samples/uart) | Interrupt-driven UART receive and echo on the console port | Verified |
 | [dmic](https://github.com/KORLINX/NX-Zephyr-Samples/tree/main/samples/dmic) | PDM microphone capture with the DMIC API | Verified |
-| [qspi_flash](https://github.com/KORLINX/NX-Zephyr-Samples/tree/main/samples/qspi_flash) | Erase, write and verify of the 32 Mbit external flash with the flash API | Verified |
+| [qspi_flash](https://github.com/KORLINX/NX-Zephyr-Samples/tree/main/samples/qspi_flash) | Erase, write, and verify the 32 Mbit external Flash with the Flash API | Verified |
 | [direct_test_mode](https://github.com/KORLINX/NX-Zephyr-Samples/tree/main/samples/direct_test_mode) | Bluetooth LE Direct Test Mode for RF testing over USB serial | Verified |
 | [shtc3](https://github.com/KORLINX/NX-Zephyr-Samples/tree/main/samples/shtc3) | Blocking SHTC3 temperature and humidity measurements | Available |
 | [dht_polling](https://github.com/KORLINX/NX-Zephyr-Samples/tree/main/samples/dht_polling) | Temperature and humidity from the SHTC3 with the sensor API | Validation in progress |
@@ -240,7 +240,7 @@ Samples built from this repository reboot into the bootloader when the USB seria
 Each sample folder contains a `README.rst` with its requirements, build command, and expected behavior.
 
 :::caution
-The `qspi_flash` sample erases the entire external flash. Do not run it on a board whose external flash contents you need to keep.
+The `qspi_flash` sample erases the entire 32 Mbit external Flash. Do not run it on a board whose 32 Mbit external Flash contents you need to keep.
 :::
 
 ## Onboard LED

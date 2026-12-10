@@ -11,7 +11,7 @@ keywords: [NX40, NX40 Module, nRF52840, Bluetooth Low Energy, IEEE 802.15.4, KOR
 
 The **KORLINX NX40 Series** is a compact 2.4 GHz multiprotocol wireless module based on the Nordic Semiconductor **nRF52840-CKAA**. It integrates the SoC, 32 MHz crystal, RF matching network, shielding, and an antenna connection in a 9.5 × 9.5 mm LGA package.
 
-NX40i models include a ceramic chip antenna. NX40E models route RF to an on-module micro-coax connector. Models ending in `32` add 32 Mbit serial multi-I/O Flash; models ending in `00` omit this memory.
+NX40i models include a ceramic chip antenna. NX40E models route RF to an on-module micro-coax connector. Models ending in `32` include 32 Mbit external Flash; models ending in `00` omit this memory.
 
 > **Technical review status:** The module routing, mechanical tolerances, module-level electrical characterization, antenna qualification, and production-process limits require approval against the released BOM, PCB, and qualification records before production use.
 
@@ -23,7 +23,7 @@ NX40i models include a ceramic chip antenna. NX40E models route RF to an on-modu
 - IEEE 802.15.4 radio capability at 250 kbps
 - USB 2.0 full-speed device and common embedded interfaces
 - Integrated-antenna and external-antenna options
-- Optional 32 Mbit serial multi-I/O Flash
+- Optional 32 Mbit external Flash
 - 9.5 × 9.5 × 1.95 mm nominal LGA module envelope
 
 Protocol availability depends on the released firmware, software stack, qualification, and regional configuration.
@@ -43,12 +43,12 @@ Protocol availability depends on the released firmware, software stack, qualific
 
 <div className="spec-table-wrapper">
 
-| Model | Antenna | Additional Flash | Description |
+| Model | Antenna | 32 Mbit external Flash | Description |
 | --- | --- | --- | --- |
-| NX40i32 | Integrated ceramic antenna | 32 Mbit | Integrated antenna with additional serial Flash |
-| NX40E32 | External-antenna connector | 32 Mbit | External antenna with additional serial Flash |
-| NX40i00 | Integrated ceramic antenna | None | Integrated antenna without additional Flash |
-| NX40E00 | External-antenna connector | None | External antenna without additional Flash |
+| NX40i32 | Integrated ceramic antenna | Included | Integrated antenna with 32 Mbit external Flash |
+| NX40E32 | External-antenna connector | Included | External antenna with 32 Mbit external Flash |
+| NX40i00 | Integrated ceramic antenna | Not included | Integrated antenna without 32 Mbit external Flash |
+| NX40E00 | External-antenna connector | Not included | External antenna without 32 Mbit external Flash |
 
 </div>
 
