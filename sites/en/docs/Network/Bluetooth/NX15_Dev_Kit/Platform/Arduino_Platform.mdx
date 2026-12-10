@@ -13,10 +13,11 @@ import YouTubeEmbed from '@site/src/components/YouTubeEmbed';
 This guide targets the **KORLINX NX15 Dev Kit**, an evaluation board built around the **nRF54L15-based NX15 module**. KORLINX provides the NX15 board definition through **KORLINX Zephyr Boards**.
 
 :::info
+
 Arduino core release
 This guide was tested with [KORLINX core 0.2.0](https://github.com/KORLINX/ArduinoCore-zephyr/releases/tag/korlinx-0.2.0), which adds the **KORLINX NX15 (nRF54L15)** board to Arduino IDE. Select version **0.2.0** when following this guide. The core is based on Arduino Core for Zephyr and is not affiliated with or endorsed by Arduino.
-:::
 
+:::
 <img
   src="/img/bluetooth/nx15/arduino/nx15-arduino-platform-hero.png"
   alt="NX15 Dev Kit with the Arduino Platform"
@@ -60,10 +61,11 @@ Arduino IDE 2.x is available for Windows, macOS, and Linux. KORLINX core 0.2.0 d
 A bare NX15 module additionally needs a carrier, suitable power design, and accessible debug signals.
 
 :::tip
+
 Use data-capable USB cables
 The NX15 Dev Kit and J-Link each connect to the host through USB. Use data-capable cables for both devices. A charge-only cable can power a device without exposing the USB serial port or debug probe to the host.
-:::
 
+:::
 ### Required software
 
 - [Arduino IDE](https://www.arduino.cc/en/software).
@@ -170,10 +172,11 @@ Connect the J-Link probe to the labeled NX15 SWD pads as follows:
 The J-Link `VTref` connection senses the board's 3.3 V I/O level. Power the board through its intended power input; do not configure the probe to supply target power unless the hardware documentation for the exact probe and board setup explicitly permits it. See the [NX15 SWD preparation guide](./nRF_Connect_SDK.mdx#step-5--identify-the-nx15-swd-connections) for additional connection precautions.
 
 :::note
+
 Programming and serial communication
 A visible USB serial port confirms USB-to-UART enumeration. It does not by itself establish a serial firmware-upload path. Use the programming method specified by the validated NX15 core. The NX40 UF2/DFU bootloader procedure is not an NX15 procedure.
-:::
 
+:::
 ## Step 4: Select the board and uploader
 
 1. Select **Tools > Board > KORLINX Zephyr Boards > KORLINX NX15 (nRF54L15)**.

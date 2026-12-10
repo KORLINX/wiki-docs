@@ -65,10 +65,11 @@ A bare NX15 module needs a suitable carrier providing power, ground, and access 
 - [KORLINX NX-Zephyr-Samples](https://github.com/KORLINX/NX-Zephyr-Samples) and the pinout for the actual board revision.
 
 :::note
+
 NX15 board support
 KORLINX provides the NX15 board definition in [NX-Zephyr-Samples](https://github.com/KORLINX/NX-Zephyr-Samples). Use target `nx15/nrf54l15/cpuapp` with **nRF Connect SDK v3.3.1 or later**. Always use the SDK and toolchain with the same version number. The repository documents v3.3.1 as its tested baseline, while the screenshots in this guide show a successful build-and-flash workflow with SDK v3.4.0 and toolchain v3.4.0. Confirm that the board revision in use matches the repository's NX15 definition and released pinout.
-:::
 
+:::
 ![Tools to prepare for NX15 development with nRF Connect SDK and Zephyr](/img/bluetooth/nx15/platform/nx15-ncs-environment.png)
 
 <p style={{ textAlign: 'center', marginTop: '0.5rem' }}>
@@ -165,15 +166,17 @@ The table below describes **logical signal connections**, not physical connector
 Basic SWD communication uses SWDIO and SWCLK. No SWO connection is required for this setup.
 
 :::caution
+
 Check the actual connector
 J-Link connector layouts and adapters differ. Match signals using the documentation for your probe, adapter, and NX15 board revision. Do not infer SWD pin order from the J3/J4 expansion-header tables or from an illustration.
-:::
 
+:::
 :::note
+
 VTref is a voltage reference
 VTref is an input to J-Link; it does not power the target. Connect it to the confirmed target I/O supply reference. Do not connect the probe's optional 5 V power output to the NX15 3.3 V rail.
-:::
 
+:::
 See SEGGER's [SWD interface description](https://www.segger.com/products/debug-probes/j-link/technology/interface-description/) and [VTref explanation](https://kb.segger.com/VTref).
 
 ## Step 6 — Connect J-Link to NX15
@@ -280,10 +283,11 @@ Use an absolute repository path. The build system needs the repository as an ext
 </p>
 
 :::note
+
 Flash runner
 The NX15 board definition uses `nrfutil` as its default flash runner and also supports J-Link. The device picker may show more than one connected probe. Select the serial number of the J-Link wired to the NX15 Dev Kit.
-:::
 
+:::
 ## Step 12 — Verify the application output
 
 1. Keep the NX15 Dev Kit connected through USB Type-C. Open a serial terminal and select the USB serial port reported by the operating system, such as `COMx` on Windows or `/dev/ttyUSBx` on Linux.

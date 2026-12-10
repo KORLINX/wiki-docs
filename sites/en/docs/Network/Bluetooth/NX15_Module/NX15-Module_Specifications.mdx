@@ -20,10 +20,11 @@ This page summarizes the main specifications of the **KORLINX NX15 Series BLE mo
 
 It is intended as a quick reference for developers and hardware engineers before reviewing the detailed pin map, antenna, and handling pages.
 
-:::note Specification sources
-NX15-specific RF, current, and voltage measurements are not available. Values identified as **SoC specifications** come from the [Nordic nRF54L15 Product Specification](https://docs.nordicsemi.com/r/bundle/ps_nrf54l15/); they are not measured or guaranteed NX15 module values. Use released KORLINX engineering documents for production design.
-:::
+:::note[Specification sources]
 
+NX15-specific RF, current, and voltage measurements are not available. Values identified as **SoC specifications** come from the [Nordic nRF54L15 Product Specification](https://docs.nordicsemi.com/r/bundle/ps_nrf54l15/); they are not measured or guaranteed NX15 module values. Use released KORLINX engineering documents for production design.
+
+:::
 ---
 
 ## Key Specifications
@@ -139,9 +140,10 @@ For antenna-specific integration requirements, continue to the [NX15 Module Ante
 ## SoC Absolute Maximum Ratings
 
 :::danger
-These are nRF54L15 CSP-package limits from the Nordic product specification. They are stress limits, not NX15 operating conditions or module qualification results.
-:::
 
+These are nRF54L15 CSP-package limits from the Nordic product specification. They are stress limits, not NX15 operating conditions or module qualification results.
+
+:::
 | Parameter | Symbol | Minimum | Maximum | Unit | Source scope |
 | --- | --- | ---: | ---: | --- | --- |
 | Supply voltage | VDD | −0.3 | 3.9 | V | nRF54L15 SoC |
@@ -213,9 +215,10 @@ NX15 provides configurable embedded interfaces for host communication, sensor co
 | SWD | SWDIO and SWDCLK | Programming and debugging |
 
 :::caution
-GPIO and peripheral functions are configurable by firmware. Confirm the final pin assignment, firmware configuration, and model-specific restrictions before using a pin in a custom design.
-:::
 
+GPIO and peripheral functions are configurable by firmware. Confirm the final pin assignment, firmware configuration, and model-specific restrictions before using a pin in a custom design.
+
+:::
 ---
 
 
