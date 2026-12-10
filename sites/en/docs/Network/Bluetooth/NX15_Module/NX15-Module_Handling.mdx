@@ -95,7 +95,13 @@ Follow these guidelines when handling NX15 modules:
 
 </div>
 
-Do not use the SoC package limit alone as the NX15 module reflow specification.
+:::important NX15 module reflow limit
+
+The NX15 module supports a maximum of **two reflow cycles**. This is the limit to use when assembling the complete NX15 module onto a host PCB.
+
+The three-cycle value shown on the Specifications page applies only to the nRF54L15 CSP package. It is a component-level stress limit and must not be used as the NX15 module assembly limit.
+
+:::
 
 
 ---
