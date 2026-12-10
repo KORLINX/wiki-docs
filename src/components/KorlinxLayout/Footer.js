@@ -27,7 +27,7 @@ const footerColumns = [
       {label: 'FAQ', to: '/docs/'},
       {label: 'Troubleshooting', to: '/docs/'},
       {label: 'Contact Support', to: '/docs/'},
-      {label: 'Inquiry', to: 'mailto:sales@samplepcb.co.kr'},
+      {label: 'Inquiry', to: 'mailto:sale@korlinx.co.kr'},
     ],
   },
   {
@@ -82,7 +82,7 @@ export default function Footer() {
         <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
           <LinkedInIcon />
         </a>
-        <a href="mailto:sales@samplepcb.co.kr" aria-label="Email">
+        <a href="mailto:sale@korlinx.co.kr" aria-label="Email">
           <EmailIcon />
         </a>
       </div>
