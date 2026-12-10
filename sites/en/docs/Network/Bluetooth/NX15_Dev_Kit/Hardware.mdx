@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: NX15 Dev Kit Hardware
-description: Hardware overview of the KORLINX NX15 Dev Kit, including USB Type-C, USB-to-UART, SWD debugging, sensors, buttons, LEDs, headers, battery connector, and charger IC.
+description: Hardware overview of the KORLINX NX15 Dev Kit, including USB Type-C, USB-to-UART, SWD debugging, sensors, buttons, LEDs, headers, battery connector, and BQ25101 charger IC.
 keywords:
   [
     NX15 Dev Kit,
@@ -12,7 +12,7 @@ keywords:
     USB-to-UART,
     LSM6DS3TR-C,
     SHTC3,
-    BQ25100,
+    BQ25101,
     J3 header,
     J4 header,
     KORLINX,
@@ -50,7 +50,7 @@ The NX15 Dev Kit combines the NX15 Series BLE module with development-friendly h
 | LED & Switch | RGB LED, charge/power LEDs, reset button, user button | Firmware status indication and user input testing |
 | Sensors | LSM6DS3TR-C 6-axis IMU, SHTC3 temperature/humidity sensor | Motion, orientation, temperature, and humidity example development |
 | Headers | J3 and J4 headers | Selected signal access for prototyping and external connection |
-| Battery Support | Li-Po connector, BQ25100 charger IC | Battery-oriented BLE prototype testing |
+| Battery Support | Single-cell Li-ion/Li-polymer connector, BQ25101 charger IC | Battery-powered operation and charging from USB VBUS |
 
 ---
 
@@ -67,7 +67,7 @@ The NX15 Dev Kit combines the NX15 Series BLE module with development-friendly h
 | Buttons | Reset button, user button |
 | LEDs | RGB LED, charge LED, power LED |
 | Expansion Headers | J3 and J4 headers |
-| Battery Hardware | Li-Po connector, BQ25100 charger IC |
+| Battery Hardware | Single-cell Li-ion/Li-polymer connector, BQ25101 charger IC |
 | Development Platform | nRF Connect SDK / Zephyr RTOS compatible |
 
 For SoC, wireless, memory, RF, interface, package, and model-specific values, see [NX15 Module Specifications](../NX15_Module/NX15-Module_Specifications.mdx).
@@ -83,7 +83,7 @@ For SoC, wireless, memory, RF, interface, package, and model-specific values, se
 - **Onboard sensors:** Includes LSM6DS3TR-C 6-axis IMU and SHTC3 temperature/humidity sensor for example applications.
 - **User input and status output:** Provides reset/user buttons, RGB LED, charge LED, and power LED.
 - **Expansion headers:** Exposes selected module signals through J3 and J4 headers for prototyping.
-- **Battery-oriented prototyping:** Includes Li-Po connector and BQ25100 charger IC for battery-related test workflows.
+- **Battery-oriented prototyping:** Includes a single-cell battery connector and BQ25101 charger IC for battery-powered and USB charging tests.
 
 ---
 
@@ -136,10 +136,15 @@ The NX15 Dev Kit provides expansion headers and battery-related hardware for pro
 | --- | --- |
 | J3 header | Selected signal access for external connection and testing |
 | J4 header | Selected signal access for external connection and testing |
-| Li-Po connector | Battery-powered prototype testing |
-| BQ25100 charger IC | Li-Po battery charging support |
+| Battery connector (J1) | Connects a single-cell Li-ion/Li-polymer battery to the `VBAT` rail |
+| BQ25101 charger IC | Uses USB `VBUS` as the input to charge the battery connected to `VBAT` |
+| Charge status | The active-low `nCHG` signal is routed to P2.00 and the onboard charge indicator |
 
-This allows the board to be used for both USB-powered development and battery-oriented BLE prototype testing.
+This allows the board to be used for both USB-powered development and single-cell battery-oriented BLE prototype testing.
+
+:::caution
+Use only a compatible single-cell Li-ion/Li-polymer battery. Confirm the connector polarity before connecting a battery. The board schematic identifies the charger as BQ25101; charge-current and temperature-monitoring behavior depend on the fitted configuration.
+:::
 
 ---
 
