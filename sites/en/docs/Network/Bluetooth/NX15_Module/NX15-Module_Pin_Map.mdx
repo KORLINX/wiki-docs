@@ -121,14 +121,22 @@ For analog sensing, keep analog input routing away from noisy or high-speed trac
 
 Several P2 pins support configurable GPIO, SPI, QSPI, UARTE, or trace-related functions.
 
+On the NX15i32 and NX15E32 models, the onboard 32 Mbit Flash uses P1.08, P1.09, P1.10, P1.13, P1.14, and P1.15. It does not use P2.00 through P2.05, so these six signals remain available at the module pads.
+
+:::caution Dev Kit signal usage
+
+This availability applies at the module level. On the NX15 Dev Kit, onboard circuits use some P2.00–P2.05 signals. Check the [NX15 Dev Kit Hardware](../NX15_Dev_Kit/Hardware) page before assigning them in a Dev Kit application.
+
+:::
+
 | Signal | Nordic CSP47 Ball | Alternate Signals | Design Note |
 | --- | --- | --- | --- |
-| P2.00 | G6 | GPIO / SPIM DCX / UARTE RXD / FLPR.4 / QSPI D3 | Confirm model-specific availability against the released schematic before use |
-| P2.01 | G7 | GPIO / SPIM SCK / SPIS SCK / FLPR.0 / QSPI SCK | Clock-capable; use short, direct routing for high-speed SPI/QSPI |
-| P2.02 | F6 | GPIO / SPIM SDO / SPIS SDO / UARTE TXD / FLPR.1 / QSPI D0 | Confirm model-specific availability against the released schematic before use |
-| P2.03 | E5 | GPIO / FLPR.3 / QSPI D2 | Confirm model-specific availability against the released schematic before use |
-| P2.04 | F5 | GPIO / SPIM SDI / SPIS SDI / UARTE CTS / FLPR.2 / QSPI D1 | Confirm model-specific availability against the released schematic before use |
-| P2.05 | G5 | GPIO / SPIM CSN / SPIS CSN / UARTE RTS / FLPR.5 / QSPI CSN | Confirm model-specific availability against the released schematic before use |
+| P2.00 | G6 | GPIO / SPIM DCX / UARTE RXD / FLPR.4 / QSPI D3 | Available on NX15i32 and NX15E32; not used by the onboard Flash |
+| P2.01 | G7 | GPIO / SPIM SCK / SPIS SCK / FLPR.0 / QSPI SCK | Available on NX15i32 and NX15E32; clock-capable, so use short, direct routing for high-speed SPI/QSPI |
+| P2.02 | F6 | GPIO / SPIM SDO / SPIS SDO / UARTE TXD / FLPR.1 / QSPI D0 | Available on NX15i32 and NX15E32; not used by the onboard Flash |
+| P2.03 | E5 | GPIO / FLPR.3 / QSPI D2 | Available on NX15i32 and NX15E32; not used by the onboard Flash |
+| P2.04 | F5 | GPIO / SPIM SDI / SPIS SDI / UARTE CTS / FLPR.2 / QSPI D1 | Available on NX15i32 and NX15E32; not used by the onboard Flash |
+| P2.05 | G5 | GPIO / SPIM CSN / SPIS CSN / UARTE RTS / FLPR.5 / QSPI CSN | Available on NX15i32 and NX15E32; not used by the onboard Flash |
 | P2.06 | F4 | GPIO / FLPR.6 / SPIM SCK / SPIS SCK / TRACECLK | Use short routing for high-speed SPI or trace clock |
 | P2.07 / SWO | E4 | GPIO / FLPR.7 / TRACEDATA[0] / SWO / SPIM DCX / UARTE RXD | Primarily a debug trace/SWO pad; GPIO-capable when SWO is unused |
 | P2.08 | D4 | GPIO / FLPR.8 / TRACEDATA[1] / SPIM SDO / SPIS SDO / UARTE TXD | Available for GPIO or peripheral use when trace is unused |
@@ -155,7 +163,7 @@ Follow these general rules when designing a host PCB for the NX15 module:
 | --- | --- |
 | Firmware-configurable pins | GPIO and peripheral functions depend on firmware configuration |
 | Internal module functions | Some SoC pins are handled internally by the module and are not available as external user pads |
-| External Flash models | Pin availability and internal Flash usage may differ depending on model |
+| 32 Mbit Flash models | The onboard Flash uses P1.08, P1.09, P1.10, P1.13, P1.14, and P1.15; P2.00–P2.05 remain available at the module pads |
 | SWO / Trace | P2.07 / SWO is debug trace-capable and should be treated carefully in production designs |
 | RF and crystal pins | RF, 32 MHz crystal, regulator decoupling, and DC/DC-related pins are handled internally by the module |
 
