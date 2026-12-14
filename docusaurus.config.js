@@ -68,6 +68,7 @@ const config = {
         docs: {
           path: './sites/en/docs',
           sidebarPath: './sites/en/sidebars.js',
+          showLastUpdateTime: true,
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           // editUrl:
