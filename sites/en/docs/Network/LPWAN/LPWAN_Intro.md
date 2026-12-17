@@ -59,6 +59,6 @@ LPWAN devices commonly achieve **5–10 years** on a single AA battery pair, ena
 ## Related Resources
 
 - [Network Overview](../)
-- [Cellular Overview](../Cellular/Cellular_Intro) — compare with cellular technologies
+- [Cellular Overview](../Cellular/Cellular_Intro.mdx) — compare with cellular technologies
 
 */}

@@ -45,7 +45,7 @@ Before continuing, complete **Network Attach** and confirm the following items.
 
 :::tip
 
-If the module does not have an IP address yet, finish [Network Attach](./KSP-N51U_Network_Attach) first.
+If the module does not have an IP address yet, finish [Network Attach](./KSP-N51U_Network_Attach.mdx) first.
 
 :::
 
@@ -368,7 +368,7 @@ Your <b>KSP-N51U</b> module is now sending data through the cellular network. Yo
 
 | Symptom | Likely Cause | Recommended Action |
 | --- | --- | --- |
-| No IP from `AT+CGPADDR` | Module is not attached or PDP context is not ready | Complete [Network Attach](./KSP-N51U_Network_Attach) first |
+| No IP from `AT+CGPADDR` | Module is not attached or PDP context is not ready | Complete [Network Attach](./KSP-N51U_Network_Attach.mdx) first |
 | `AT#XMQTTCON` returns `OK` but no success event | Broker unreachable, DNS issue, blocked port, wrong credentials, or TLS issue | Check broker hostname, port, credentials, TLS settings, and network path |
 | Connects, then disconnects | Duplicate client ID, keep-alive issue, broker policy, or unstable network | Use a unique client ID and verify keep-alive / broker settings |
 | Publish returns `ERROR` | Invalid topic, payload format, command syntax, or connection state | Check command syntax and confirm MQTT is connected |
@@ -378,7 +378,7 @@ Your <b>KSP-N51U</b> module is now sending data through the cellular network. Yo
 
 :::note
 
-The FAQ page may contain deeper troubleshooting once it is completed. Until then, keep this page focused on MQTT send-data checks and use [Network Attach](./KSP-N51U_Network_Attach) for registration and IP-related issues.
+The FAQ page may contain deeper troubleshooting once it is completed. Until then, keep this page focused on MQTT send-data checks and use [Network Attach](./KSP-N51U_Network_Attach.mdx) for registration and IP-related issues.
 
 :::
 
@@ -472,6 +472,6 @@ Keep this page focused on MQTT send-data. Add separate task pages for HTTP, TCP/
 
 ## Related Resources
 
-- [KSP-N51U Network Attach](./KSP-N51U_Network_Attach) — attach to the LTE-M / NB-IoT network first
-- [KSP-N51U Quick Start](./KSP-N51U_Quick_Start) — hardware bring-up and first AT command
-- [KSP-N51U Overview](./KSP-N51U_Overview) — product summary and technical highlights
+- [KSP-N51U Network Attach](./KSP-N51U_Network_Attach.mdx) — attach to the LTE-M / NB-IoT network first
+- [KSP-N51U Quick Start](./KSP-N51U_Quick_Start.mdx) — hardware bring-up and first AT command
+- [KSP-N51U Overview](./KSP-N51U_Overview.mdx) — product summary and technical highlights

@@ -63,6 +63,6 @@ KORLINX satellite modules provide IoT connectivity anywhere on Earth — critica
 ## Related Resources
 
 - [Network Overview](../)
-- [Cellular Overview](../Cellular/Cellular_Intro) — use cellular as primary, satellite as backup
+- [Cellular Overview](../Cellular/Cellular_Intro.mdx) — use cellular as primary, satellite as backup
 
 */}
