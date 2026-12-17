@@ -33,7 +33,7 @@ This page is a practical send-data workflow. It is not a full AT command referen
 
 This page assumes the KSE-91A is already attached to the cellular network.
 
-Before sending MQTT data, complete [KSE-91A Network Attach](./KSE-91A_Network_Attach) and confirm the following items.
+Before sending MQTT data, complete [KSE-91A Network Attach](./KSE-91A_Network_Attach.mdx) and confirm the following items.
 
 | Check Item | Command / Source | Pass Condition |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ Before sending MQTT data, complete [KSE-91A Network Attach](./KSE-91A_Network_At
 
 :::tip
 
-If the modem does not have an IP address yet, finish [KSE-91A Network Attach](./KSE-91A_Network_Attach) first.
+If the modem does not have an IP address yet, finish [KSE-91A Network Attach](./KSE-91A_Network_Attach.mdx) first.
 
 :::
 
@@ -390,7 +390,7 @@ Your <b>KSE-91A</b> is now sending data over the cellular network. You can conti
 | Symptom | Likely Cause | Recommended Action |
 | --- | --- | --- |
 | No AT response | Wrong host interface, wiring issue, serial settings, or interface mismatch | Check USB-C / UART / RS232 / RS485 connection and confirm the selected interface in Interface Configuration |
-| LCD does not reach **Connected** | Network attach has not completed | Complete [KSE-91A Network Attach](./KSE-91A_Network_Attach) first |
+| LCD does not reach **Connected** | Network attach has not completed | Complete [KSE-91A Network Attach](./KSE-91A_Network_Attach.mdx) first |
 | No IP from `AT+CGPADDR` | Data context is not ready | Check APN, SIM service plan, registration status, and network coverage |
 | `AT#XMQTTCON` returns `OK` but no success event | Broker unreachable, DNS issue, blocked port, wrong credentials, or TLS issue | Check broker hostname, port, credentials, TLS settings, and network path |
 | Connects, then disconnects | Duplicate client ID, keep-alive issue, broker policy, or unstable network | Use a unique client ID and verify keep-alive / broker settings |
@@ -401,7 +401,7 @@ Your <b>KSE-91A</b> is now sending data over the cellular network. You can conti
 
 :::note
 
-Keep this page focused on MQTT send-data checks. Use [KSE-91A Network Attach](./KSE-91A_Network_Attach) for registration, signal, APN, and IP-related issues.
+Keep this page focused on MQTT send-data checks. Use [KSE-91A Network Attach](./KSE-91A_Network_Attach.mdx) for registration, signal, APN, and IP-related issues.
 
 :::
 
@@ -478,6 +478,6 @@ This page intentionally focuses on MQTT send-data because it is a common telemet
 
 ## Related Resources
 
-- [KSE-91A Quick Start](./KSE-91A_Quick_Start) — hardware bring-up, first AT command, LCD screens, and button operation
-- [KSE-91A Network Attach](./KSE-91A_Network_Attach) — cellular registration, signal, APN, and IP checks
-- [KSE-91A Overview](./KSE-91A_Overview) — product summary and technical highlights
+- [KSE-91A Quick Start](./KSE-91A_Quick_Start.mdx) — hardware bring-up, first AT command, LCD screens, and button operation
+- [KSE-91A Network Attach](./KSE-91A_Network_Attach.mdx) — cellular registration, signal, APN, and IP checks
+- [KSE-91A Overview](./KSE-91A_Overview.mdx) — product summary and technical highlights

@@ -53,6 +53,6 @@ All KORLINX WiFi modules support:
 ## Related Resources
 
 - [Network Overview](../)
-- [Bluetooth Overview](../Bluetooth/Bluetooth_Intro) — complement WiFi with BLE
+- [Bluetooth Overview](../Bluetooth/Bluetooth_Intro.mdx) — complement WiFi with BLE
 
 */}

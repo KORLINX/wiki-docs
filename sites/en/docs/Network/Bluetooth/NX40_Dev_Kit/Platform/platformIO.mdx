@@ -19,7 +19,7 @@ Use **PlatformIO IDE in Visual Studio Code** to organize an Arduino-framework pr
 Package baseline
 This guide uses [KORLINX-PlatformIO release 1.0.0](https://github.com/KORLINX/KORLINX-PlatformIO/tree/1.0.0), board ID `nx40`, and the Arduino framework. That release selects KORLINX Arduino core `1.0.2` and SoftDevice S140 `6.1.1`.
 
-The Arduino core matches the [tested BSP version for the NX40 guides](../NX40_Dev_Kit_Overview#tested-arduino-bsp-version).
+The Arduino core matches the [tested BSP version for the NX40 guides](../NX40_Dev_Kit_Overview.mdx#tested-arduino-bsp-version).
 
 The repository reports tested USB upload. The screenshots in this guide show the documented `nx40_blink` project workflow; they do not constitute a separate physical hardware test.
 
@@ -57,7 +57,7 @@ Watch the complete PlatformIO setup, build, and upload workflow before following
 | Item | Requirement |
 | --- | --- |
 | Development board | DEV-NX40 with the NX40-compatible bootloader required by the selected USB upload integration |
-| USB cable | Data-capable USB Type-C cable connected to the board's [CN1 native USB interface](../Hardware#usb-and-power) |
+| USB cable | Data-capable USB Type-C cable connected to the board's [CN1 native USB interface](../Hardware.mdx#usb-and-power) |
 | Host computer | Windows, macOS, or Linux computer supported by the selected PlatformIO tools |
 | Optional debug probe | Required for bootloader installation/recovery, or an explicitly configured SWD workflow |
 
@@ -220,7 +220,7 @@ Compilation confirms that the selected software configuration builds. LED behavi
 
 The NX40 board manifest selects `upload_protocol = nrfutil`, enables a 1200-bps touch, and waits for the bootloader port. The repository documents automatic reset and USB serial DFU upload with the KORLINX bootloader.
 
-1. Connect DEV-NX40's [CN1 native USB interface](../Hardware#usb-and-power) with a data-capable cable.
+1. Connect DEV-NX40's [CN1 native USB interface](../Hardware.mdx#usb-and-power) with a data-capable cable.
 2. List available serial devices:
 
 ```bash

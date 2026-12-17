@@ -58,6 +58,6 @@ KORLINX Ethernet modules support bridging to common industrial protocols:
 ## Related Resources
 
 - [Network Overview](../)
-- [Cellular Overview](../Cellular/Cellular_Intro) — add cellular backup to wired installations
+- [Cellular Overview](../Cellular/Cellular_Intro.mdx) — add cellular backup to wired installations
 
 */}

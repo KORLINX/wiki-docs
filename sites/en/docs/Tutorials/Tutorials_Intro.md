@@ -13,10 +13,10 @@ Step-by-step guides to help you connect, configure, and deploy KORLINX IoT produ
 
 | Category | Description |
 |----------|-------------|
-| [Getting Started](./Getting_Started/GS_Intro) | First-time setup, tool installation, your first connection |
-| [Cloud Integration](./Cloud_Integration/Cloud_Intro) | Connect to AWS IoT, Azure IoT Hub, and Google Cloud |
-| [Industrial](./Industrial/Industrial_Intro) | Modbus, OPC UA, PLC integration, factory automation |
-| [Advanced](./Advanced/Advanced_Intro) | Custom firmware, AT scripting, multi-network failover |
+| [Getting Started](./Getting_Started/GS_Intro.md) | First-time setup, tool installation, your first connection |
+| [Cloud Integration](./Cloud_Integration/Cloud_Intro.md) | Connect to AWS IoT, Azure IoT Hub, and Google Cloud |
+| [Industrial](./Industrial/Industrial_Intro.md) | Modbus, OPC UA, PLC integration, factory automation |
+| [Advanced](./Advanced/Advanced_Intro.md) | Custom firmware, AT scripting, multi-network failover |
 
 ---
 
