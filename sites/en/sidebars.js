@@ -2,6 +2,11 @@
 const sidebars = {
   networkSidebar: [
     {
+      type: 'doc',
+      id: 'Product_Documents/index',
+      label: 'Product Documents',
+    },
+    {
       type: 'category',
       label: 'Network',
       collapsed: false,

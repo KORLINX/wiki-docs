@@ -1,0 +1,124 @@
+.directory {
+  --catalog-blue: #002fa7;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.lead {
+  padding: 1.25rem 0;
+  margin-bottom: 1rem;
+  border-block: 1px solid var(--ifm-color-emphasis-300);
+  font-size: 1.15rem;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.filters button {
+  padding: .55rem .9rem;
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-base);
+  border: 1px solid var(--ifm-color-emphasis-400);
+  font: inherit;
+  cursor: pointer;
+}
+
+.filters button:hover {
+  text-decoration: underline;
+}
+
+.filters button[aria-pressed='true'] {
+  background: var(--catalog-blue);
+  border-color: var(--catalog-blue);
+  color: white;
+}
+
+.count {
+  margin: .75rem 0;
+  font-size: .875rem;
+}
+
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.catalog li {
+  display: flex;
+  margin: 0;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  color: var(--ifm-font-color-base);
+  border: 1px solid var(--ifm-color-emphasis-400);
+}
+
+.tile:hover {
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+  border-color: var(--ifm-color-primary);
+}
+
+.tile:focus-visible,
+.filters button:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 3px;
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #f7f7f8;
+}
+
+.photo img {
+  position: absolute;
+  inset: 1rem;
+  width: calc(100% - 2rem);
+  height: calc(100% - 2rem);
+  object-fit: contain;
+}
+
+.details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1rem;
+}
+
+.category {
+  font-size: .8rem;
+}
+
+.details h2 {
+  margin: .3rem 0 .75rem;
+  font-size: 1.2rem;
+  overflow-wrap: anywhere;
+}
+
+.action {
+  margin-top: auto;
+  color: var(--ifm-color-primary);
+  font-weight: 700;
+}
+
+.tile:hover .action {
+  text-decoration: underline;
+}
+
+@media (max-width: 800px) {
+  .catalog { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 480px) {
+  .catalog { grid-template-columns: 1fr; }
+}
